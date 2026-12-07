@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { appendLeadToGoogleSheet } from "@/lib/google-sheets";
 
 const TeardownRequestSchema = z.object({
   url: z
@@ -69,7 +70,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
-    // Ready to wire to Resend / Webhook via process.env.RESEND_API_KEY when configured
+    await appendLeadToGoogleSheet({
+      source: "free-teardown",
+      email: parsed.data.email,
+      url: parsed.data.url,
+      market: parsed.data.market,
+      notes: parsed.data.notes,
+    });
+
     return NextResponse.json({
       ok: true,
       message:

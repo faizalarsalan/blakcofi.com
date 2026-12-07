@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { appendLeadToGoogleSheet } from "@/lib/google-sheets";
 
 const ContactSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address.").max(200),
@@ -48,6 +49,12 @@ export async function POST(req: NextRequest) {
     if (parsed.data.website && parsed.data.website.length > 0) {
       return NextResponse.json({ ok: true });
     }
+
+    await appendLeadToGoogleSheet({
+      source: "human-chat",
+      email: parsed.data.email,
+      notes: parsed.data.message,
+    });
 
     return NextResponse.json({
       ok: true,
