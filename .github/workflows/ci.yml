@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check project initialization status
+        run: |
+          if [ ! -f package.json ]; then
+            echo "Blueprint & asset stage: package.json not initialized yet. Skipping Node build."
+            exit 0
+          fi
+
+      - name: Setup Node.js
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        if: hashFiles('package.json') != ''
+        run: npm ci
+
+      - name: Lint & Typecheck
+        if: hashFiles('package.json') != ''
+        run: |
+          npm run lint
+          npx tsc --noEmit
+
+      - name: Production Build
+        if: hashFiles('package.json') != ''
+        run: npm run build

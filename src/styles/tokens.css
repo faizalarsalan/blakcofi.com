@@ -1,0 +1,26 @@
+/* Blakcofi Design Tokens — blakcofi.com */
+:root {
+  --bg-canvas: #f5f2ec;
+  --bg-surface: #ffffff;
+  --bg-ink: #0e0d0c;
+  --bg-ink-elevated: #191715;
+  --bg-mint: #e1f1e7;
+  --bg-peach: #f9efe5;
+  --bg-sky: #ebf0fa;
+
+  --text-primary: #0e0d0c;
+  --text-muted: #5b544c;
+  --text-on-dark: #f5f2ec;
+  --text-on-dark-muted: #c7bfb4;
+
+  --accent: #c85a32;
+  --accent-hover: #ae4924;
+  --accent-contrast: #ffffff;
+
+  --border-subtle: #ded7cc;
+  --border-ink: #0e0d0c;
+  --status-lift: #1e6f50;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}

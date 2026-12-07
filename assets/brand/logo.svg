@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none">
+  <!-- Official Blakcofi Logo: Aperture Cup (Light Background Variant) -->
+  <rect x="4" y="8" width="48" height="48" rx="12" fill="#0E0D0C"/>
+  <path d="M18 22H38L34 38C33.4 40.4 31.2 42 28.7 42H27.3C24.8 42 22.6 40.4 22 38L18 22Z" fill="#F5F2EC"/>
+  <path d="M38 25H41C42.7 25 44 26.3 44 28V30C44 31.7 42.7 33 41 33H36.5" stroke="#C85A32" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="28" cy="17" r="2.2" fill="#C85A32"/>
+  <text x="66" y="41" fill="#0E0D0C" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.04em">blakcofi<tspan fill="#C85A32">.</tspan></text>
+</svg>

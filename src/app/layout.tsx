@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import { MarketProvider } from "@/lib/market-context";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  weight: ["500", "700"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://blakcofi.com"),
+  title: {
+    default: "Blakcofi — Brand-First D2C CRO, UX Audits & Conversion Design",
+    template: "%s | Blakcofi",
+  },
+  description:
+    "Conversion-optimized design, UX teardowns, and Shopify/Next.js builds for fast-growing D2C brands in India and worldwide.",
+  icons: {
+    icon: "/favicon.svg",
+  },
+  openGraph: {
+    title: "Blakcofi — Brand-First D2C CRO & UX Design",
+    description:
+      "A sharp perspective on your D2C customer journey. Async CRO audits, landing pages, and development for India & Global brands.",
+    url: "https://blakcofi.com",
+    siteName: "Blakcofi",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`}>
+      <body className="min-h-screen flex flex-col">
+        <MarketProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </MarketProvider>
+      </body>
+    </html>
+  );
+}
