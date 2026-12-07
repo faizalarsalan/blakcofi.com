@@ -4,6 +4,7 @@ import "./globals.css";
 import { MarketProvider } from "@/lib/market-context";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { getLiveCreatives } from "@/lib/content-service";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -38,16 +39,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const creatives = await getLiveCreatives();
+
   return (
     <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`}>
       <body className="min-h-screen flex flex-col">
         <MarketProvider>
-          <Navbar />
+          <Navbar creatives={creatives} />
           <main className="flex-1">{children}</main>
           <Footer />
         </MarketProvider>

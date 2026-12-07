@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { appendLeadToGoogleSheet } from "@/lib/google-sheets";
+import { getDb, isDatabaseConfigured } from "@/db";
+import { ensureSchema } from "@/db/ensure-schema";
+import { leads } from "@/db/schema";
 
 const TeardownRequestSchema = z.object({
   url: z
@@ -23,10 +25,9 @@ const TeardownRequestSchema = z.object({
   email: z.string().trim().email("Please enter a valid work email.").max(200),
   market: z.enum(["global", "india"]).default("global"),
   notes: z.string().trim().max(500).optional().default(""),
-  companyWebsite: z.string().max(0).optional(), // Honeypot field
+  companyWebsite: z.string().max(0).optional(),
 });
 
-// Simple per-instance sliding window limiter (upgrade to Upstash Redis in production if high-volume)
 const rateMap = new Map<string, { count: number; resetAt: number }>();
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 5;
@@ -65,18 +66,22 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: firstIssue }, { status: 400 });
     }
 
-    // Silently accept if honeypot was filled by a bot
     if (parsed.data.companyWebsite && parsed.data.companyWebsite.length > 0) {
       return NextResponse.json({ ok: true });
     }
 
-    await appendLeadToGoogleSheet({
-      source: "free-teardown",
-      email: parsed.data.email,
-      url: parsed.data.url,
-      market: parsed.data.market,
-      notes: parsed.data.notes,
-    });
+    if (isDatabaseConfigured()) {
+      await ensureSchema();
+      const db = getDb();
+      await db.insert(leads).values({
+        source: "free-teardown",
+        email: parsed.data.email,
+        websiteUrl: parsed.data.url,
+        market: parsed.data.market,
+        notes: parsed.data.notes,
+        status: "new",
+      });
+    }
 
     return NextResponse.json({
       ok: true,

@@ -2,14 +2,20 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { HumanChatWidget } from "@/components/ui/HumanChatWidget";
 
 export function Footer() {
+  const pathname = usePathname();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [barDismissed, setBarDismissed] = useState(false);
+
+  if (pathname.startsWith("/admin")) {
+    return null;
+  }
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,9 +133,9 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Persistent Bottom Floating Bar (Desktop XL+, Dismissible) */}
+      {/* Persistent Bottom-Left Intro Bar (Desktop LG+, never overlaps bottom-right chat pill) */}
       {!barDismissed && (
-        <div className="hidden xl:flex fixed bottom-5 left-1/2 -translate-x-1/2 z-30 items-center gap-3 px-4 py-2.5 rounded-full bg-[var(--bg-peach)] border-2 border-[var(--border-ink)] shadow-[4px_4px_0_0_var(--border-ink)] text-sm">
+        <div className="hidden lg:flex fixed bottom-5 left-5 z-30 items-center gap-3 px-4 py-2.5 rounded-full bg-[var(--bg-peach)] border-2 border-[var(--border-ink)] shadow-[4px_4px_0_0_var(--border-ink)] text-sm">
           <span className="font-semibold text-[var(--text-primary)] pl-1">
             Get started with a 15-min conversion intro
           </span>

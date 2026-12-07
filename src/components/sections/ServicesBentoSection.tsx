@@ -4,8 +4,13 @@ import React from "react";
 import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
 import { useMarket } from "@/lib/market-context";
+import type { SiteCreativesPayload } from "@/lib/content-service";
 
-export function ServicesBentoSection() {
+export function ServicesBentoSection({
+  creatives,
+}: {
+  creatives: SiteCreativesPayload;
+}) {
   const { market } = useMarket();
 
   return (
@@ -13,7 +18,6 @@ export function ServicesBentoSection() {
       id="services"
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 space-y-8"
     >
-      {/* Section Heading */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="text-sm font-semibold text-[var(--accent)]">
           Products &amp; Services
@@ -28,9 +32,7 @@ export function ServicesBentoSection() {
         </div>
       </div>
 
-      {/* Top Row: 1/3 Build It + 2/3 Optimize Existing Site */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Card (1/3) */}
         <div className="lg:col-span-4 card-framed rounded-2xl bg-[var(--bg-peach)] p-7 flex flex-col justify-between gap-6">
           <div className="space-y-3">
             <div className="inline-block px-2.5 py-1 rounded-md bg-[var(--bg-surface)] border border-[var(--border-ink)] text-xs font-bold">
@@ -50,13 +52,12 @@ export function ServicesBentoSection() {
           </Link>
         </div>
 
-        {/* Right Card (2/3) */}
         <div className="lg:col-span-8 card-framed rounded-2xl bg-[var(--bg-mint)] p-7 flex flex-col justify-between gap-6">
           <div className="space-y-3">
             <div className="inline-block px-2.5 py-1 rounded-md bg-[var(--bg-surface)] border border-[var(--border-ink)] text-xs font-bold tabular-nums">
               {market === "india"
-                ? "Starting at ₹19,900 Minis · ₹54,000/page Pro"
-                : "Starting at $500 Minis · $1,750/page Pro"}
+                ? `${creatives.priceMiniIndia} Minis · ${creatives.priceProPageIndia} Pro`
+                : `${creatives.priceMiniGlobal} Minis · ${creatives.priceProPageGlobal} Pro`}
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold">
               Optimize an Existing Site
@@ -70,7 +71,9 @@ export function ServicesBentoSection() {
             <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-ink)] p-3.5">
               <div className="font-bold">Full Audit Report</div>
               <div className="font-extrabold text-base mt-0.5 tabular-nums">
-                {market === "india" ? "₹69,000" : "$2,250"}
+                {market === "india"
+                  ? creatives.priceFullAuditIndia
+                  : creatives.priceFullAuditGlobal}
               </div>
               <div className="text-[var(--text-muted)] mt-1">
                 25+ page deck &amp; top 10 fixes
@@ -79,7 +82,9 @@ export function ServicesBentoSection() {
             <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-ink)] p-3.5">
               <div className="font-bold">Pro Page Redesign</div>
               <div className="font-extrabold text-base mt-0.5 tabular-nums">
-                {market === "india" ? "₹54,000 / pg" : "$1,750 / pg"}
+                {market === "india"
+                  ? creatives.priceProPageIndia
+                  : creatives.priceProPageGlobal}
               </div>
               <div className="text-[var(--text-muted)] mt-1">
                 Full page UX, copy &amp; cart
@@ -88,7 +93,9 @@ export function ServicesBentoSection() {
             <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-ink)] p-3.5">
               <div className="font-bold">Mini Audits</div>
               <div className="font-extrabold text-base mt-0.5 tabular-nums">
-                {market === "india" ? "From ₹19,900" : "From $500"}
+                {market === "india"
+                  ? creatives.priceMiniIndia
+                  : creatives.priceMiniGlobal}
               </div>
               <div className="text-[var(--text-muted)] mt-1">
                 Nav, PDP, Slide Cart or Checkout
@@ -111,11 +118,12 @@ export function ServicesBentoSection() {
         </div>
       </div>
 
-      {/* Bottom Row: Full-Width Card — Design Something New */}
       <div className="card-framed rounded-2xl bg-[var(--bg-surface)] p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 space-y-4">
           <div className="inline-block px-2.5 py-1 rounded-md bg-[var(--bg-peach)] border border-[var(--border-ink)] text-xs font-bold tabular-nums">
-            {market === "india" ? "Starting at ₹99,000" : "Starting at $2,500"}
+            {market === "india"
+              ? creatives.priceLandingIndia
+              : creatives.priceLandingGlobal}
           </div>
           <h3 className="text-2xl sm:text-3xl font-extrabold">
             Design Something New
@@ -148,15 +156,14 @@ export function ServicesBentoSection() {
         </div>
 
         <div className="lg:col-span-5 rounded-xl border border-dashed border-[var(--border-ink)] bg-[var(--bg-canvas)] p-6 text-center space-y-2">
-          <div className="text-sm font-bold">Bear → Blakcofi Portfolio Preview Slot</div>
+          <div className="text-sm font-bold">Manage Creatives in Admin</div>
           <p className="text-xs text-[var(--text-muted)]">
-            Drop your rebranded desktop &amp; mobile landing page screens into{" "}
-            <code className="font-mono">assets/portfolio/</code> to showcase here.
+            Upload your Bear → Blakcofi case study covers and before/after visuals directly from{" "}
+            <code className="font-mono">admin.blakcofi.com</code>.
           </p>
         </div>
       </div>
 
-      {/* Discovery Call Strip */}
       <div className="text-center pt-2 space-y-3">
         <p className="text-base font-semibold">
           Looking for something custom or an ongoing A/B testing sprint?

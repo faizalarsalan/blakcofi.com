@@ -2,11 +2,20 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { BeforeAfterSection } from "@/components/sections/BeforeAfterSection";
 import { ServicesBentoSection } from "@/components/sections/ServicesBentoSection";
 import { LowerSections } from "@/components/sections/LowerSections";
+import {
+  getLiveCreatives,
+  getPublishedCaseStudies,
+} from "@/lib/content-service";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [creatives, caseStudies] = await Promise.all([
+    getLiveCreatives(),
+    getPublishedCaseStudies(),
+  ]);
+
   return (
     <>
-      <HeroSection />
+      <HeroSection creatives={creatives} />
 
       {/* Section 2: Social Proof / Market Positioning Strip */}
       <section className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-8">
@@ -32,8 +41,8 @@ export default function HomePage() {
       </section>
 
       <BeforeAfterSection />
-      <ServicesBentoSection />
-      <LowerSections />
+      <ServicesBentoSection creatives={creatives} />
+      <LowerSections caseStudies={caseStudies} />
     </>
   );
 }

@@ -2,13 +2,14 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ChevronDown, CheckCircle2 } from "lucide-react";
 import {
   PROCESS_PILLARS,
   FEATURE_MARQUEE_ITEMS,
   FAQ_ITEMS,
 } from "@/lib/site-data";
-import { CASE_STUDY_SLOTS } from "@/content/case-studies";
+import type { PublicCaseStudy } from "@/lib/content-service";
 import { useMarket } from "@/lib/market-context";
 
 export function FreeTeardownForm({ compact = false }: { compact?: boolean }) {
@@ -173,11 +174,15 @@ export function FreeTeardownForm({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function LowerSections() {
+export function LowerSections({
+  caseStudies,
+}: {
+  caseStudies: PublicCaseStudy[];
+}) {
   const [regionFilter, setRegionFilter] = useState<"All" | "India" | "Global">("All");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const visibleCases = CASE_STUDY_SLOTS.filter((c) =>
+  const visibleCases = caseStudies.filter((c) =>
     regionFilter === "All" ? true : c.market === regionFilter
   );
 
@@ -248,15 +253,26 @@ export function LowerSections() {
                   <span className="text-[var(--accent)]">{item.market}</span>
                 </div>
 
-                <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] h-36 flex flex-col items-center justify-center p-4 text-center">
-                  <div className="text-xs font-bold text-[var(--text-primary)]">
-                    {item.brandLabel}
+                {item.coverImageUrl ? (
+                  <div className="relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] h-40 overflow-hidden">
+                    <Image
+                      src={item.coverImageUrl}
+                      alt={item.headline}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
+                    />
                   </div>
-                  <div className="text-xs text-[var(--text-muted)] mt-1">
-                    Drop before/after cover in{" "}
-                    <code className="font-mono">assets/case-studies/</code>
+                ) : (
+                  <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] h-36 flex flex-col items-center justify-center p-4 text-center">
+                    <div className="text-xs font-bold text-[var(--text-primary)]">
+                      {item.brandLabel}
+                    </div>
+                    <div className="text-xs text-[var(--text-muted)] mt-1">
+                      Upload cover in <code className="font-mono">admin.blakcofi.com</code>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <h3 className="text-lg font-extrabold leading-snug">
                   {item.headline}

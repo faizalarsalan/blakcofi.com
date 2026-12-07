@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { appendLeadToGoogleSheet } from "@/lib/google-sheets";
+import { getDb, isDatabaseConfigured } from "@/db";
+import { ensureSchema } from "@/db/ensure-schema";
+import { leads } from "@/db/schema";
 
 const ContactSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address.").max(200),
@@ -9,7 +11,7 @@ const ContactSchema = z.object({
     .trim()
     .min(3, "Please enter a short message.")
     .max(1000, "Message is too long."),
-  website: z.string().max(0).optional(), // Honeypot
+  website: z.string().max(0).optional(),
 });
 
 const rateMap = new Map<string, { count: number; resetAt: number }>();
@@ -50,11 +52,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
-    await appendLeadToGoogleSheet({
-      source: "human-chat",
-      email: parsed.data.email,
-      notes: parsed.data.message,
-    });
+    if (isDatabaseConfigured()) {
+      await ensureSchema();
+      const db = getDb();
+      await db.insert(leads).values({
+        source: "human-chat",
+        email: parsed.data.email,
+        websiteUrl: "",
+        market: "global",
+        notes: parsed.data.message,
+        status: "new",
+      });
+    }
 
     return NextResponse.json({
       ok: true,

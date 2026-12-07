@@ -4,8 +4,9 @@ import React from "react";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { useMarket } from "@/lib/market-context";
+import type { SiteCreativesPayload } from "@/lib/content-service";
 
-export function HeroSection() {
+export function HeroSection({ creatives }: { creatives: SiteCreativesPayload }) {
   const { market } = useMarket();
 
   return (
@@ -14,13 +15,13 @@ export function HeroSection() {
         {/* Left Column: Headline, 1 Sentence, 2 CTAs */}
         <div className="lg:col-span-6 space-y-6">
           <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold leading-[1.07] text-[var(--text-primary)]">
-            A Sharp Perspective on Your D2C Customer Journey
+            {creatives.heroHeadline}
           </h1>
 
           <p className="text-lg text-[var(--text-muted)] max-w-xl">
             {market === "india"
-              ? "Conversion-optimized design and UX for fast-growing Indian D2C & global brands who want higher revenue without sacrificing brand quality."
-              : "Conversion-optimized design and UX for fast-growing DTC brands worldwide who want higher performance without sacrificing brand quality."}
+              ? creatives.heroSubheadlineIndia
+              : creatives.heroSubheadlineGlobal}
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -28,7 +29,7 @@ export function HeroSection() {
               href="/free-teardown"
               className="btn-offset px-6 py-3.5 rounded-xl bg-[var(--bg-mint)] text-[var(--text-primary)] text-base font-bold inline-flex items-center gap-2"
             >
-              <span>Get a Free Section Redesign</span>
+              <span>{creatives.heroPrimaryCta}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
 
@@ -36,7 +37,7 @@ export function HeroSection() {
               href="/#services"
               className="btn-offset px-6 py-3.5 rounded-xl bg-[var(--bg-surface)] text-[var(--text-primary)] text-base font-bold"
             >
-              Explore Our Products
+              {creatives.heroSecondaryCta}
             </Link>
           </div>
 
@@ -45,7 +46,7 @@ export function HeroSection() {
           </p>
         </div>
 
-        {/* Right Column: Live Audit Wireframe Specimen (Matches Oddit Hero Composition) */}
+        {/* Right Column: Live Audit Wireframe Specimen */}
         <div className="lg:col-span-6">
           <div className="card-framed rounded-2xl bg-[var(--bg-surface)] p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 text-sm">
@@ -56,7 +57,6 @@ export function HeroSection() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
-              {/* Product Media Frame */}
               <div className="sm:col-span-5 rounded-xl bg-[var(--bg-peach)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between min-h-48">
                 <div className="text-xs font-semibold text-[var(--accent)]">
                   Visual Proof Stack
@@ -76,7 +76,6 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Optimized Buy Box Frame */}
               <div className="sm:col-span-7 flex flex-col justify-between space-y-3">
                 <div className="space-y-1.5">
                   <div className="text-xs font-semibold text-[var(--status-lift)]">
