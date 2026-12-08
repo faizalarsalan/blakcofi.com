@@ -131,7 +131,7 @@ export function FreeTeardownForm({ compact = false }: { compact?: boolean }) {
               className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-canvas)] text-sm"
             >
               <option value="global">Global / US / UK ($ USD)</option>
-              <option value="india">India D2C / SaaS (₹ INR)</option>
+              <option value="india">India D2C &amp; E-Commerce (₹ INR)</option>
             </select>
           </div>
           <div>

@@ -48,14 +48,14 @@ export const CASE_STUDY_SLOTS: CaseStudySlot[] = [
     status: "Ready for Bear Data",
   },
   {
-    slug: "bear-slot-saas-education",
-    category: "SaaS & EdTech",
+    slug: "bear-slot-electronics-d2c",
+    category: "Consumer Electronics",
     market: "Global",
     brandLabel: "Bear Portfolio Slot 04",
-    headline: "Pricing Hierarchy & Demo Funnel Simplification",
+    headline: "Product Comparison & Bundle Funnel Simplification",
     scope: "Full Site Redesign",
     summary:
-      "Rebranded Bear case study slot ready for international SaaS/education conversion outcomes.",
+      "Rebranded Bear case study slot ready for international D2C consumer electronics conversion outcomes.",
     status: "Ready for Bear Data",
   },
   {

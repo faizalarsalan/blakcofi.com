@@ -279,7 +279,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "What do I get in the Free Section Redesign?",
-    a: "Send us one URL from your store or SaaS site. Within 2 business days, we redesign one high-impact section (like your hero or PDP buy box) in Figma and send a short conversion breakdown—completely free, no credit card required.",
+    a: "Send us one URL from your online store. Within 2 business days, we redesign one high-impact section (like your hero or PDP buy box) in Figma and send a short conversion breakdown—completely free, no credit card required.",
   },
   {
     q: "Is Shopify or Next.js development included?",

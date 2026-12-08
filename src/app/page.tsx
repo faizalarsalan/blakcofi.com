@@ -21,7 +21,7 @@ export default async function HomePage() {
       <section className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <h2 className="text-base sm:text-lg font-extrabold">
-            Built for Fast-Growing D2C &amp; SaaS Brands in India &amp; Worldwide
+            Built for Fast-Growing D2C &amp; E-Commerce Brands in India &amp; Worldwide
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-[var(--text-muted)]">
             <span className="px-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
