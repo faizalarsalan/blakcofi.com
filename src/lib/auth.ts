@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { APIError } from "better-auth/api";
 import { Pool } from "pg";
+import { getDatabaseUrl } from "@/db";
 
 function parseAllowedAdminEmails(): string[] {
   const raw = process.env.ADMIN_EMAILS || "";
@@ -19,7 +20,7 @@ export function isAllowedAdminEmail(email?: string | null): boolean {
 }
 
 function createAuth() {
-  const databaseUrl = process.env.DATABASE_URL?.trim();
+  const databaseUrl = getDatabaseUrl();
   if (!databaseUrl) {
     throw new Error("DATABASE_URL is required for Better Auth.");
   }

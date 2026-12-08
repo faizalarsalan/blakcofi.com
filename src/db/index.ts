@@ -2,8 +2,19 @@ import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import * as schema from "./schema";
 
+export function getDatabaseUrl(): string {
+  return (
+    process.env.DATABASE_URL?.trim() ||
+    process.env.STORAGE_DATABASE_URL?.trim() ||
+    process.env.POSTGRES_URL?.trim() ||
+    process.env.STORAGE_POSTGRES_URL?.trim() ||
+    process.env.STORAGE_URL?.trim() ||
+    ""
+  );
+}
+
 function createDb() {
-  const url = process.env.DATABASE_URL?.trim();
+  const url = getDatabaseUrl();
   if (!url) {
     throw new Error("DATABASE_URL environment variable is not configured.");
   }
@@ -14,7 +25,7 @@ function createDb() {
 let _db: ReturnType<typeof createDb> | null = null;
 
 export function isDatabaseConfigured(): boolean {
-  return Boolean(process.env.DATABASE_URL?.trim());
+  return Boolean(getDatabaseUrl());
 }
 
 /** Lazy DB getter — safe during Next.js static build when env vars may not exist. */

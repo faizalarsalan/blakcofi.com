@@ -1,4 +1,5 @@
 import { neon } from "@neondatabase/serverless";
+import { getDatabaseUrl } from "@/db";
 
 let schemaInitPromise: Promise<void> | null = null;
 
@@ -7,7 +8,7 @@ let schemaInitPromise: Promise<void> | null = null;
  * exist automatically on first cold start after provisioning.
  */
 export async function ensureSchema(): Promise<void> {
-  const url = process.env.DATABASE_URL?.trim();
+  const url = getDatabaseUrl();
   if (!url) return;
 
   if (!schemaInitPromise) {
