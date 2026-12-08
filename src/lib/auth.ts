@@ -1,8 +1,9 @@
 import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { APIError } from "better-auth/api";
-import { Pool } from "pg";
-import { getDatabaseUrl } from "@/db";
+import { getDb, isDatabaseConfigured } from "@/db";
+import * as schema from "@/db/schema";
 
 function parseAllowedAdminEmails(): string[] {
   const raw = process.env.ADMIN_EMAILS || "";
@@ -20,13 +21,15 @@ export function isAllowedAdminEmail(email?: string | null): boolean {
 }
 
 function createAuth() {
-  const databaseUrl = getDatabaseUrl();
-  if (!databaseUrl) {
+  if (!isDatabaseConfigured()) {
     throw new Error("DATABASE_URL is required for Better Auth.");
   }
 
   return betterAuth({
-    database: new Pool({ connectionString: databaseUrl }),
+    database: drizzleAdapter(getDb(), {
+      provider: "pg",
+      schema,
+    }),
     secret: process.env.BETTER_AUTH_SECRET,
     baseURL: process.env.BETTER_AUTH_URL,
     trustedOrigins: [

@@ -1,13 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Lock } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { authClient } from "@/lib/auth-client";
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -48,8 +46,10 @@ export default function AdminLoginPage() {
         }
       }
 
-      router.push("/admin");
-      router.refresh();
+      const isSubdomain =
+        typeof window !== "undefined" &&
+        window.location.hostname.startsWith("admin.");
+      window.location.assign(isSubdomain ? "/" : "/admin");
     } catch {
       setError("Authentication service unavailable. Check DATABASE_URL.");
       setLoading(false);
