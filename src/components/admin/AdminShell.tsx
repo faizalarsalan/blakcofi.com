@@ -35,7 +35,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  if (pathname === "/admin/login") {
+  if (pathname === "/admin/login" || pathname === "/login") {
     return <>{children}</>;
   }
 

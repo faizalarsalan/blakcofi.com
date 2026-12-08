@@ -7,13 +7,13 @@ import { X } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { HumanChatWidget } from "@/components/ui/HumanChatWidget";
 
-export function Footer() {
+export function Footer({ isAdminHost = false }: { isAdminHost?: boolean }) {
   const pathname = usePathname();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [barDismissed, setBarDismissed] = useState(false);
 
-  if (pathname.startsWith("/admin")) {
+  if (isAdminHost || pathname.startsWith("/admin")) {
     return null;
   }
 

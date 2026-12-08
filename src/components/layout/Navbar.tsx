@@ -8,7 +8,13 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useMarket } from "@/lib/market-context";
 import type { SiteCreativesPayload } from "@/lib/content-service";
 
-export function Navbar({ creatives }: { creatives: SiteCreativesPayload }) {
+export function Navbar({
+  creatives,
+  isAdminHost = false,
+}: {
+  creatives: SiteCreativesPayload;
+  isAdminHost?: boolean;
+}) {
   const pathname = usePathname();
   const { market, toggleMarket } = useMarket();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -25,7 +31,7 @@ export function Navbar({ creatives }: { creatives: SiteCreativesPayload }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  if (pathname.startsWith("/admin")) {
+  if (isAdminHost || pathname.startsWith("/admin")) {
     return null;
   }
 

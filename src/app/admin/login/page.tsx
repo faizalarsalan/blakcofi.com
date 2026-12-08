@@ -40,7 +40,8 @@ export default function AdminLoginPage() {
         if (res.error) {
           setError(
             res.error.message ||
-              "Could not create admin account. Ensure your email is in ADMIN_EMAILS."
+              res.error.statusText ||
+              "Could not create admin account. Ensure DATABASE_URL and ADMIN_EMAILS are configured and deployed."
           );
           setLoading(false);
           return;

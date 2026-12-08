@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { MarketProvider } from "@/lib/market-context";
@@ -44,15 +45,21 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const creatives = await getLiveCreatives();
+  const [creatives, reqHeaders] = await Promise.all([
+    getLiveCreatives(),
+    headers(),
+  ]);
+  const host = (reqHeaders.get("host") || "").split(":")[0].toLowerCase();
+  const isAdminHost =
+    host === "admin.blakcofi.com" || host === "admin.localhost";
 
   return (
     <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`}>
       <body className="min-h-screen flex flex-col">
         <MarketProvider>
-          <Navbar creatives={creatives} />
+          <Navbar creatives={creatives} isAdminHost={isAdminHost} />
           <main className="flex-1">{children}</main>
-          <Footer />
+          <Footer isAdminHost={isAdminHost} />
         </MarketProvider>
       </body>
     </html>
