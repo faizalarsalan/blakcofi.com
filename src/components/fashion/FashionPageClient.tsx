@@ -99,66 +99,98 @@ const REPORT_TABS: ReportTab[] = [
   },
   {
     id: "pdp",
-    label: "Product Page (PDP)",
+    label: "PDP & Feature Pills",
     headline: "Turn high-intent PDP traffic into orders.",
     subheadline:
-      "Keep the buy box focused with XS–6XL pills, trust badges, and collapsible care & shipping accordions.",
+      "Stack scannable PDP feature pills, estimated delivery dates, and trust accordions right beside Add to Cart.",
     whyItMatters:
-      "Paid ad traffic lands directly on product pages. Moving bulky size tables out of the buy box and placing exchange & COD reassurance below Add to Cart lifts checkout starts.",
+      "Paid ad traffic lands directly on product pages. Highlighting fabric/fit feature pills, clear estimated delivery timelines, and exchange reassurance removes last-second hesitation.",
     beforeItems: [
-      "Giant size-chart table was embedded inline, crowding the buy box.",
-      "Product description was a dense wall of bullets with no hierarchy.",
+      "Product description was a dense wall of text with no visual feature pills.",
+      "No clear estimated delivery window or dispatch timeline in the buy box.",
       "No verified customer reviews visible on the product page.",
     ],
     afterItems: [
-      "Clean XS–6XL size grid with dedicated Size Chart & Find Your Size actions.",
-      "4-item trust grid (7-day free exchange, COD, WhatsApp support, dispatch SLA).",
-      "Collapsible care, cancellation, return & shipping accordions + reviews.",
+      "Scannable PDP feature pills (breathable cotton, fit & care) above the fold.",
+      "Clear Estimated Delivery window + 4-item trust grid (7-day free exchange, COD, WhatsApp).",
+      "Collapsible care, cancellation, return & shipping accordions + verified reviews.",
     ],
     footerLeft: "PRODUCT PAGE",
     footerRight: "REMOVE BUY-BOX FRICTION",
     screenshots: [
       {
         src: "/case-studies/ethnic-story-pdp.png",
-        alt: "Ethnic Story product detail page buy box and size selector",
-        caption: "PDP Buy Box & XS–6XL Selector",
+        alt: "Ethnic Story product detail page feature pills, buy box, and estimated delivery",
+        caption: "PDP Feature Pills, Sizes & Estimated Delivery",
       },
       {
         src: "/case-studies/ethnic-story-pdp-trust.png",
         alt: "Ethnic Story PDP trust grid and collapsible accordions",
-        caption: "Trust Badges & Accordions",
+        caption: "Trust Badges & Policy Accordions",
       },
     ],
   },
   {
-    id: "size-trust",
-    label: "Size Chart & Trust",
-    headline: "Remove sizing anxiety before checkout.",
+    id: "size-finder",
+    label: "Size Finder",
+    headline: "Remove sizing anxiety with a smart Size Finder.",
     subheadline:
-      "Give fashion buyers an instant garment-measurement modal and clear return/exchange policies.",
+      "Replace static measurement guesswork with an interactive IN/CM Size Finder that recommends the exact fit in one tap.",
     whyItMatters:
-      "Sizing doubt is the biggest conversion killer in Indian D2C apparel. A dedicated modal with exact XS–6XL inch measurements plus 7-day free exchange boosts prepaid & COD confidence.",
+      "Sizing uncertainty is the #1 conversion killer and return driver in Indian D2C apparel. A guided Size Finder with instant size recommendation ('We recommend size 2XL for you!') boosts prepaid checkout confidence.",
     beforeItems: [
-      "Garment measurements squeezed inline, breaking mobile & desktop alignment.",
-      "Refund, Shipping, Privacy & Terms pages had cramped typography and layout.",
+      "Static garment tables forced shoppers to guess their fit across 2XS–6XL.",
+      "Sizing doubts caused cart abandonment and high COD return rates.",
     ],
     afterItems: [
-      "Dedicated Size Chart modal with clean XS–6XL inch garment measurements.",
+      "Interactive Size Finder modal with IN / CM toggle and bust-size selector.",
+      "Instant smart recommendation ('We recommend size 2XL for you!') + 1-tap Select This Size.",
       "7-day free size exchange reassurance placed right below Add to Cart.",
-      "Readable Refund, Shipping & Delivery policy formatting across all devices.",
     ],
-    footerLeft: "SIZE & POLICY TRUST",
-    footerRight: "SET EXPECTATIONS BEFORE PAYMENT",
+    footerLeft: "SIZE FINDER",
+    footerRight: "BOOST FIT CONFIDENCE",
     screenshots: [
       {
-        src: "/case-studies/ethnic-story-size-chart.png",
-        alt: "Ethnic Story Size Chart modal with XS to 6XL garment measurements",
-        caption: "Dedicated Size Chart Modal",
+        src: "/case-studies/ethnic-story-size-finder.jpg",
+        alt: "Ethnic Story interactive Size Finder modal with IN/CM toggle and smart recommendation",
+        caption: "Interactive Size Finder (IN / CM + Smart Pick)",
       },
       {
         src: "/case-studies/ethnic-story-pdp-trust.png",
-        alt: "Ethnic Story 7-day free exchange and policy accordions",
-        caption: "Exchange & Policy Clarity",
+        alt: "Ethnic Story 7-day free exchange and trust grid",
+        caption: "7-Day Free Size Exchange & Trust Grid",
+      },
+    ],
+  },
+  {
+    id: "cart-aov",
+    label: "Cart AOV & Offers",
+    headline: "Turn single-item carts into higher-AOV orders.",
+    subheadline:
+      "Use a tiered unlock-savings progress bar, prepaid incentives, stacked promo pills, and in-bag cross-sells.",
+    whyItMatters:
+      "Your cart drawer is prime real estate. Showing a 5% prepaid discount, a visual Free Shipping + 15% Off progress bar, live rupee savings, and 1-tap '+ OPTIONS' cross-sells lifts AOV and prepaid share together.",
+    beforeItems: [
+      "Basic cart drawer with zero shipping/discount progress incentives.",
+      "Missed prepaid conversion nudges and no in-cart cross-sell recommendations.",
+    ],
+    afterItems: [
+      "Top sticky 5% additional discount banner for Prepaid Orders (cuts COD RTO).",
+      "2-tier progress bar: Free Shipping above ₹999 -> 15% Off (GET15) at ₹3,500.",
+      "Stacked promo cards (GET15, Buy 3 Get 1 Free) + 'You may also like' + OPTIONS upsells.",
+    ],
+    footerLeft: "CART AOV & CRO",
+    footerRight: "MAXIMIZE ORDER VALUE & PREPAID SHARE",
+    screenshots: [
+      {
+        src: "/case-studies/ethnic-story-cart-aov.jpg",
+        alt: "Ethnic Story slide-out shopping bag with 5% prepaid banner and tiered savings progress bar",
+        caption: "Tiered Unlock Savings Bar & Prepaid Nudge",
+      },
+      {
+        src: "/case-studies/ethnic-story-cart-upsell.jpg",
+        alt: "Ethnic Story cart drawer stacked offers and You may also like cross-sells",
+        caption: "Stacked Promo Pills & In-Cart Upsells",
       },
     ],
   },
@@ -166,24 +198,24 @@ const REPORT_TABS: ReportTab[] = [
 
 const FASHION_AUDIT_PILLARS = [
   {
-    title: "Size & fit confidence.",
+    title: "PDP feature pills & estimated delivery.",
     detail:
-      "Can shoppers pick their exact size (XS–6XL) with a dedicated size chart modal and clear exchange policy without leaving the buy box?",
+      "Are fabric/fit feature pills, clear estimated delivery dates, and 7-day exchange trust cues visible right inside the buy box?",
   },
   {
-    title: "Collection & lookbook discovery.",
+    title: "Interactive Size Finder (IN / CM).",
     detail:
-      "Can shoppers compare silhouettes, switch Model vs. Product views, and spot bestsellers without opening ten browser tabs?",
+      "Can shoppers find their exact size across 2XS–6XL in two taps with a guided Size Finder instead of decoding static tables?",
   },
   {
-    title: "PDP trust & social proof.",
+    title: "Cart AOV & prepaid incentives.",
     detail:
-      "Are verified customer reviews, shoppable Instagram looks, COD/UPI reassurance, and dispatch SLAs visible before Add to Cart?",
+      "Does your slide-out bag use tiered free-shipping/discount bars, stacked promo pills, '+ OPTIONS' upsells, and 5% prepaid nudges?",
   },
   {
-    title: "Mobile speed & navigation.",
+    title: "Mobile speed & discovery.",
     detail:
-      "Does the header stay clean without duplicate menus, and do full-bleed product galleries load fast on 4G mobile connections?",
+      "Does the header stay clean without duplicate menus, and do collection & PDP galleries load fast on 4G mobile connections?",
   },
 ];
 
@@ -338,12 +370,12 @@ export function FashionPageClient() {
               desc: "Add Model/Product toggles, verified review ratings, and crisp 2-column browsing.",
             },
             {
-              title: "Product Page (PDP)",
-              desc: "Separate bulky size tables from the buy box and stack COD/exchange trust below CTA.",
+              title: "PDP & Feature Pills",
+              desc: "Surface PDP feature pills, estimated delivery dates, and exchange trust cues beside Add to Cart.",
             },
             {
-              title: "Size Chart & Trust",
-              desc: "Launch a dedicated XS–6XL size modal and clear 7-day free exchange & policy pages.",
+              title: "Size Finder & Cart AOV",
+              desc: "Use an IN/CM Size Finder, tiered unlock-savings progress bar, prepaid nudge, and '+ OPTIONS' upsells.",
             },
           ].map((col) => (
             <div
@@ -528,26 +560,26 @@ export function FashionPageClient() {
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-b lg:border-b-0 lg:border-r border-[var(--border-ink)]">
               <div className="relative min-h-60 border-b sm:border-b-0 sm:border-r border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
                 <Image
-                  src="/case-studies/ethnic-story-pdp.png"
-                  alt="Ethnic Story PDP buy box optimization"
+                  src="/case-studies/ethnic-story-size-finder.jpg"
+                  alt="Ethnic Story interactive Size Finder modal"
                   fill
                   sizes="(max-width: 1024px) 100vw, 28vw"
                   className="object-cover object-top"
                 />
                 <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[var(--bg-mint)] border border-[var(--border-ink)] text-[11px] font-bold">
-                  Optimized PDP Buy Box
+                  Interactive Size Finder
                 </span>
               </div>
               <div className="relative min-h-60 bg-[var(--bg-canvas)]">
                 <Image
-                  src="/case-studies/ethnic-story-size-chart.png"
-                  alt="Ethnic Story dedicated Size Chart modal"
+                  src="/case-studies/ethnic-story-cart-aov.jpg"
+                  alt="Ethnic Story Cart AOV progress bar and prepaid nudge"
                   fill
                   sizes="(max-width: 1024px) 100vw, 28vw"
                   className="object-cover object-top"
                 />
                 <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[var(--bg-sky)] border border-[var(--border-ink)] text-[11px] font-bold">
-                  Dedicated Size Chart Modal
+                  Cart AOV &amp; Prepaid Nudge
                 </span>
               </div>
             </div>
