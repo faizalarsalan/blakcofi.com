@@ -267,14 +267,46 @@ export function LowerSections({
             >
               <div>
                 {item.coverImageUrl ? (
-                  <div className="relative h-44 bg-[var(--bg-canvas)] border-b border-[var(--border-subtle)]">
-                    <Image
-                      src={item.coverImageUrl}
-                      alt={item.headline}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
-                    />
+                  <div className="relative h-48 bg-[var(--bg-ink)] border-b border-[var(--border-subtle)] overflow-hidden">
+                    {item.secondaryImageUrl ? (
+                      <div className="grid grid-cols-2 h-full">
+                        <div className="relative h-full border-r border-white/15">
+                          <Image
+                            src={item.coverImageUrl}
+                            alt={`${item.brandLabel} homepage hero`}
+                            fill
+                            sizes="(max-width: 768px) 50vw, 17vw"
+                            className="object-cover object-top"
+                          />
+                        </div>
+                        <div className="relative h-full">
+                          <Image
+                            src={item.secondaryImageUrl}
+                            alt={`${item.brandLabel} product section`}
+                            fill
+                            sizes="(max-width: 768px) 50vw, 17vw"
+                            className="object-cover object-top"
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <Image
+                        src={item.coverImageUrl}
+                        alt={item.headline}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover object-top"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] text-[11px] font-bold">
+                        {item.category}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-mint)] text-[var(--status-lift)] text-[11px] font-bold">
+                        {item.metricHighlight || item.status}
+                      </span>
+                    </div>
                   </div>
                 ) : (
                   <div className="bg-[var(--bg-ink)] text-[var(--text-on-dark)] px-5 py-5 border-b border-[var(--border-ink)] flex items-end justify-between gap-4">

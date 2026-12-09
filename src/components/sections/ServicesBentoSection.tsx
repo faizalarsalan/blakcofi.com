@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Check, ArrowRight } from "lucide-react";
 import { useMarket } from "@/lib/market-context";
 import type { SiteCreativesPayload } from "@/lib/content-service";
@@ -155,22 +156,45 @@ export function ServicesBentoSection({
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-xl bg-[var(--bg-ink)] text-[var(--text-on-dark)] p-6 space-y-3">
-          <div className="text-xs font-semibold text-[var(--text-on-dark-muted)]">
-            Featured CRO Sprint — Ethnic Story
+        <div className="lg:col-span-5 relative overflow-hidden rounded-xl bg-[var(--bg-ink)] text-[var(--text-on-dark)] p-6 space-y-3 border border-[var(--border-ink)]">
+          <div className="absolute inset-0 grid grid-cols-2 opacity-30 pointer-events-none">
+            <div className="relative h-full border-r border-white/15">
+              <Image
+                src="/case-studies/ethnic-story-hero.png"
+                alt="Ethnic Story homepage hero screenshot"
+                fill
+                sizes="(max-width: 1024px) 50vw, 20vw"
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="relative h-full">
+              <Image
+                src="/case-studies/ethnic-story-products.png"
+                alt="Ethnic Story product section screenshot"
+                fill
+                sizes="(max-width: 1024px) 50vw, 20vw"
+                className="object-cover object-top"
+              />
+            </div>
           </div>
-          <div className="text-3xl font-extrabold text-[var(--bg-mint)]">
-            5x ROAS in 3 Months
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/75 to-black/60 pointer-events-none" />
+          <div className="relative z-10 space-y-3">
+            <div className="text-xs font-semibold text-[var(--text-on-dark-muted)]">
+              Featured CRO Sprint — Ethnic Story
+            </div>
+            <div className="text-3xl font-extrabold text-[var(--bg-mint)]">
+              5x ROAS in 3 Months
+            </div>
+            <p className="text-xs text-[var(--text-on-dark)]/90 leading-relaxed">
+              Delivered 2 conversion audits and CRO-based PDP, cart, and checkout optimizations—scaling paid efficiency to 5x ROAS.
+            </p>
+            <Link
+              href="/work"
+              className="inline-block text-xs font-bold text-[var(--accent)] underline"
+            >
+              View all 8 case studies
+            </Link>
           </div>
-          <p className="text-xs text-[var(--text-on-dark-muted)] leading-relaxed">
-            Delivered 2 conversion audits and CRO-based PDP, cart, and checkout optimizations—scaling paid efficiency to 5x ROAS.
-          </p>
-          <Link
-            href="/work"
-            className="inline-block text-xs font-bold text-[var(--accent)] underline"
-          >
-            View all 8 case studies
-          </Link>
         </div>
       </div>
 

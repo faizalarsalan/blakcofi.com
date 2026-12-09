@@ -9,6 +9,8 @@ export interface CaseStudySlot {
   summary: string;
   metricHighlight: string;
   status: string;
+  coverImageUrl?: string;
+  secondaryImageUrl?: string;
 }
 
 export const PORTFOLIO_CLIENT_NAMES = [
@@ -49,6 +51,8 @@ export const CASE_STUDY_SLOTS: CaseStudySlot[] = [
       "Executed 2 deep CRO audits across Home, PDP, and Policy pages—fixing duplicate menus, full-width header/USP strips, shoppable IG feed, customer testimonials, dedicated Size Chart modal, scannable PDP copy, and verified reviews to reach 5x ROAS in 3 months.",
     metricHighlight: "5x ROAS in 3 Months",
     status: "2 Audits + CRO",
+    coverImageUrl: "/case-studies/ethnic-story-hero.png",
+    secondaryImageUrl: "/case-studies/ethnic-story-products.png",
   },
   {
     slug: "predator-perfume",
@@ -62,6 +66,7 @@ export const CASE_STUDY_SLOTS: CaseStudySlot[] = [
       "Replaced a generic theme with a dark editorial single-product Shopify store, cinematic scroll storytelling, and impulse-confidence checkout—converting at 3.7% (2x industry average).",
     metricHighlight: "3.7% CVR (2x Avg)",
     status: "Sub-2s Load",
+    coverImageUrl: "/case-studies/predator-perfume-hero.png",
   },
   {
     slug: "adam-spirit",
@@ -101,6 +106,7 @@ export const CASE_STUDY_SLOTS: CaseStudySlot[] = [
       "Turned an 80% PDP bounce rate around with ingredient science sections, scroll-depth proof, and a cart subscription upsell—exceeding month-3 revenue targets by 25% with 18% subs.",
     metricHighlight: "+25% Revenue",
     status: "18% Sub Rate",
+    coverImageUrl: "/case-studies/supreem-superfoods-hero.png",
   },
   {
     slug: "bitamin-naturals",
@@ -114,6 +120,7 @@ export const CASE_STUDY_SLOTS: CaseStudySlot[] = [
       "Transformed a 0.8% CVR storefront using lab certification displays, sourcing transparency, ingredient education, and PDP bundle recommendations—lifting AOV 25% and repeat orders 33%.",
     metricHighlight: "+25% AOV",
     status: "+33% Repeat",
+    coverImageUrl: "/case-studies/bitamin-naturals-hero.png",
   },
   {
     slug: "mayura-group",
@@ -140,5 +147,6 @@ export const CASE_STUDY_SLOTS: CaseStudySlot[] = [
       "Built a structured technical catalogue with compliance badges, client proof, high-intent manufacturer SEO, and an RFQ quote flow—tripling inbound B2B enquiries in under 3 months.",
     metricHighlight: "3x B2B Leads",
     status: "+45% Enquiries",
+    coverImageUrl: "/case-studies/bm-glasstech-hero.png",
   },
 ];

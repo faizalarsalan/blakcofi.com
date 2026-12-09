@@ -46,6 +46,7 @@ export const DEFAULT_CREATIVES: SiteCreativesPayload = {
 
 export interface PublicCaseStudy extends CaseStudySlot {
   coverImageUrl?: string;
+  secondaryImageUrl?: string;
   beforeImageUrl?: string;
   afterImageUrl?: string;
 }
