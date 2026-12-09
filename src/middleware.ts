@@ -10,15 +10,27 @@ export function middleware(request: NextRequest) {
   const host = request.headers.get("host") || "";
   const { pathname } = request.nextUrl;
 
-  // Never intercept API routes, static files, or Next internals
+  // Never intercept API routes, static files, SEO metadata routes, or Next internals
   if (
     pathname.startsWith("/api") ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/brand") ||
     pathname === "/favicon.svg" ||
-    pathname === "/robots.txt"
+    (!isAdminHost(host) &&
+      (pathname === "/robots.txt" ||
+        pathname === "/sitemap.xml" ||
+        pathname.startsWith("/opengraph-image")))
   ) {
     return NextResponse.next();
+  }
+
+  if (isAdminHost(host) && pathname === "/robots.txt") {
+    return new NextResponse("User-agent: *\nDisallow: /\n", {
+      headers: {
+        "Content-Type": "text/plain",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
   }
 
   if (isAdminHost(host)) {

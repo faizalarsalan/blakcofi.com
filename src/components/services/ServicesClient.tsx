@@ -6,7 +6,7 @@ import { Check, ArrowRight } from "lucide-react";
 import { SERVICE_OFFERINGS } from "@/lib/site-data";
 import { useMarket } from "@/lib/market-context";
 
-export default function ServicesPage() {
+export function ServicesClient() {
   const { market, toggleMarket } = useMarket();
 
   return (

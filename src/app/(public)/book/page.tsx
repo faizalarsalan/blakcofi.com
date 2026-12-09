@@ -5,7 +5,10 @@ import { Calendar, Mail, ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Book a Discovery Call",
   description:
-    "Book a 15-minute CRO intro call with Blakcofi for full-site redesigns, custom retainers, or India & Global Shopify development.",
+    "Book a 15-minute CRO intro call with Blakcofi for full-site redesigns, custom sprints, or India & Global Shopify development.",
+  alternates: {
+    canonical: "/book",
+  },
 };
 
 export default function BookPage() {

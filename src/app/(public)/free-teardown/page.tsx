@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Free Section Redesign",
   description:
     "Submit any page URL on your website and receive a free Figma section redesign plus conversion teardown from Blakcofi.",
+  alternates: {
+    canonical: "/free-teardown",
+  },
 };
 
 export default function FreeTeardownPage() {
