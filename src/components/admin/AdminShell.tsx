@@ -8,6 +8,7 @@ import {
   Inbox,
   Briefcase,
   SlidersHorizontal,
+  Users,
   ExternalLink,
   LogOut,
 } from "lucide-react";
@@ -28,6 +29,12 @@ const NAV_ITEMS = [
     match: "/admin/creatives",
     label: "Site Creatives",
     icon: SlidersHorizontal,
+  },
+  {
+    href: "/admin/users",
+    match: "/admin/users",
+    label: "Admin Users",
+    icon: Users,
   },
 ];
 

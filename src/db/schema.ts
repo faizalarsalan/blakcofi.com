@@ -51,6 +51,14 @@ export const siteCreatives = pgTable("site_creatives", {
     .defaultNow(),
 });
 
+export const adminAllowlist = pgTable("admin_allowlist", {
+  email: text("email").primaryKey(),
+  addedBy: text("added_by").notNull().default(""),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export type LeadRow = typeof leads.$inferSelect;
 export type CaseStudyRow = typeof caseStudies.$inferSelect;
 

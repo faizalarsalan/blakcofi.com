@@ -64,6 +64,14 @@ export async function ensureSchema(): Promise<void> {
         );
       `;
 
+      await sql`
+        CREATE TABLE IF NOT EXISTS "admin_allowlist" (
+          "email" TEXT PRIMARY KEY,
+          "added_by" TEXT NOT NULL DEFAULT '',
+          "created_at" TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+      `;
+
       // Better Auth core tables
       await sql`
         CREATE TABLE IF NOT EXISTS "user" (

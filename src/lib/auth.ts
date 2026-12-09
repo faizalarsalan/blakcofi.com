@@ -2,10 +2,11 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { APIError } from "better-auth/api";
+import { eq } from "drizzle-orm";
 import { getDb, isDatabaseConfigured } from "@/db";
 import * as schema from "@/db/schema";
 
-function parseAllowedAdminEmails(): string[] {
+export function parseEnvAdminEmails(): string[] {
   const raw = process.env.ADMIN_EMAILS || "";
   return raw
     .split(",")
@@ -13,11 +14,26 @@ function parseAllowedAdminEmails(): string[] {
     .filter(Boolean);
 }
 
-export function isAllowedAdminEmail(email?: string | null): boolean {
+export async function isAllowedAdminEmail(
+  email?: string | null
+): Promise<boolean> {
   if (!email) return false;
-  const allowlist = parseAllowedAdminEmails();
-  if (allowlist.length === 0) return false;
-  return allowlist.includes(email.trim().toLowerCase());
+  const normalized = email.trim().toLowerCase();
+  const envAllowlist = parseEnvAdminEmails();
+  if (envAllowlist.includes(normalized)) return true;
+
+  if (!isDatabaseConfigured()) return false;
+  try {
+    const db = getDb();
+    const rows = await db
+      .select({ email: schema.adminAllowlist.email })
+      .from(schema.adminAllowlist)
+      .where(eq(schema.adminAllowlist.email, normalized))
+      .limit(1);
+    return rows.length > 0;
+  } catch {
+    return false;
+  }
 }
 
 function createAuth() {
@@ -52,10 +68,11 @@ function createAuth() {
       user: {
         create: {
           before: async (user) => {
-            if (!isAllowedAdminEmail(user.email)) {
+            const allowed = await isAllowedAdminEmail(user.email);
+            if (!allowed) {
               throw new APIError("FORBIDDEN", {
                 message:
-                  "Registration is restricted to emails in ADMIN_EMAILS.",
+                  "Registration is restricted to allowlisted admin emails.",
               });
             }
           },

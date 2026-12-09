@@ -10,7 +10,9 @@ export async function getAdminSession() {
   const session = await getAuth().api.getSession({
     headers: await headers(),
   });
-  if (!session || !isAllowedAdminEmail(session.user.email)) {
+  if (!session) return null;
+  const allowed = await isAllowedAdminEmail(session.user.email);
+  if (!allowed) {
     return null;
   }
   return session;
