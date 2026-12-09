@@ -6,10 +6,20 @@ import { leads } from "@/db/schema";
 
 const ContactSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address.").max(200),
+  phone: z
+    .string()
+    .trim()
+    .max(40, "Phone number is too long.")
+    .refine(
+      (val) => val === "" || /^[+\d\s()-]{6,30}$/.test(val),
+      "Please enter a valid phone or WhatsApp number."
+    )
+    .optional()
+    .default(""),
   message: z
     .string()
     .trim()
-    .min(3, "Please enter a short message.")
+    .min(3, "Please enter a short note.")
     .max(1000, "Message is too long."),
   website: z.string().max(0).optional(),
 });
@@ -58,6 +68,7 @@ export async function POST(req: NextRequest) {
       await db.insert(leads).values({
         source: "human-chat",
         email: parsed.data.email,
+        phone: parsed.data.phone,
         websiteUrl: "",
         market: "global",
         notes: parsed.data.message,

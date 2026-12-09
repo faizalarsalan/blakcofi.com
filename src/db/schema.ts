@@ -12,6 +12,7 @@ export const leads = pgTable("leads", {
   id: serial("id").primaryKey(),
   source: text("source").notNull(), // "free-teardown" | "human-chat"
   email: text("email").notNull(),
+  phone: text("phone").notNull().default(""),
   websiteUrl: text("website_url").notNull().default(""),
   market: text("market").notNull().default("global"), // "global" | "india"
   notes: text("notes").notNull().default(""),

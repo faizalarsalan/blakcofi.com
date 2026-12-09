@@ -17,6 +17,7 @@ export default async function AdminOverviewPage() {
     id: number;
     source: string;
     email: string;
+    phone: string;
     websiteUrl: string;
     market: string;
     status: string;
@@ -137,6 +138,7 @@ export default async function AdminOverviewPage() {
               <thead>
                 <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
                   <th className="py-2 pr-4">Email</th>
+                  <th className="py-2 pr-4">Phone</th>
                   <th className="py-2 pr-4">Website</th>
                   <th className="py-2 pr-4">Source</th>
                   <th className="py-2 pr-4">Market</th>
@@ -147,6 +149,9 @@ export default async function AdminOverviewPage() {
                 {recentLeads.map((lead) => (
                   <tr key={lead.id}>
                     <td className="py-2.5 pr-4 font-semibold">{lead.email}</td>
+                    <td className="py-2.5 pr-4 text-[var(--text-muted)]">
+                      {lead.phone || "—"}
+                    </td>
                     <td className="py-2.5 pr-4 text-[var(--text-muted)]">
                       {lead.websiteUrl || "—"}
                     </td>

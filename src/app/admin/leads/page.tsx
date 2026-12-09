@@ -7,6 +7,7 @@ interface LeadItem {
   id: number;
   source: string;
   email: string;
+  phone: string;
   websiteUrl: string;
   market: string;
   notes: string;
@@ -76,6 +77,7 @@ export default function AdminLeadsPage() {
     if (!q) return true;
     return (
       l.email.toLowerCase().includes(q) ||
+      (l.phone || "").toLowerCase().includes(q) ||
       l.websiteUrl.toLowerCase().includes(q) ||
       l.notes.toLowerCase().includes(q)
     );
@@ -158,6 +160,14 @@ export default function AdminLeadsPage() {
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-extrabold text-sm">{lead.email}</span>
+                    {lead.phone && (
+                      <a
+                        href={`tel:${lead.phone}`}
+                        className="px-2 py-0.5 rounded bg-[var(--bg-mint)] border border-[var(--border-subtle)] text-[11px] font-bold text-[var(--status-lift)]"
+                      >
+                        {lead.phone}
+                      </a>
+                    )}
                     <span className="px-2 py-0.5 rounded bg-[var(--bg-peach)] border border-[var(--border-subtle)] text-[11px] font-bold">
                       {lead.source}
                     </span>

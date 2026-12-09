@@ -16,6 +16,7 @@ export function FreeTeardownForm({ compact = false }: { compact?: boolean }) {
   const { market } = useMarket();
   const [url, setUrl] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [selectedMarket, setSelectedMarket] = useState<"global" | "india">(market);
   const [notes, setNotes] = useState("");
   const [companyWebsite, setCompanyWebsite] = useState(""); // honeypot
@@ -34,6 +35,7 @@ export function FreeTeardownForm({ compact = false }: { compact?: boolean }) {
         body: JSON.stringify({
           url,
           email,
+          phone,
           market: selectedMarket,
           notes,
           companyWebsite,
@@ -49,6 +51,7 @@ export function FreeTeardownForm({ compact = false }: { compact?: boolean }) {
       setFeedback(data.message || "Request received. We will email your free section redesign.");
       setUrl("");
       setEmail("");
+      setPhone("");
       setNotes("");
     } catch {
       setStatus("error");
@@ -117,37 +120,53 @@ export function FreeTeardownForm({ compact = false }: { compact?: boolean }) {
       </div>
 
       {!compact && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="teardown-market" className="block text-xs font-bold mb-1">
-              Primary Market
-            </label>
-            <select
-              id="teardown-market"
-              value={selectedMarket}
-              onChange={(e) =>
-                setSelectedMarket(e.target.value === "india" ? "india" : "global")
-              }
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-canvas)] text-sm"
-            >
-              <option value="global">Global / US / UK ($ USD)</option>
-              <option value="india">India D2C &amp; E-Commerce (₹ INR)</option>
-            </select>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="teardown-phone" className="block text-xs font-bold mb-1">
+                Phone / WhatsApp Number
+              </label>
+              <input
+                id="teardown-phone"
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+91 98765 43210 or +1 ..."
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-canvas)] text-sm"
+              />
+            </div>
+            <div>
+              <label htmlFor="teardown-market" className="block text-xs font-bold mb-1">
+                Primary Market
+              </label>
+              <select
+                id="teardown-market"
+                value={selectedMarket}
+                onChange={(e) =>
+                  setSelectedMarket(e.target.value === "india" ? "india" : "global")
+                }
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-canvas)] text-sm"
+              >
+                <option value="global">Global / US / UK ($ USD)</option>
+                <option value="india">India D2C &amp; E-Commerce (₹ INR)</option>
+              </select>
+            </div>
           </div>
+
           <div>
             <label htmlFor="teardown-notes" className="block text-xs font-bold mb-1">
-              Page to Focus On (Optional)
+              Short Note
             </label>
-            <input
+            <textarea
               id="teardown-notes"
-              type="text"
+              rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="e.g. Product Page / Cart"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-canvas)] text-sm"
+              placeholder="Which page (e.g. PDP, Cart, Hero) or conversion goal should we focus on?"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-canvas)] text-sm resize-none"
             />
           </div>
-        </div>
+        </>
       )}
 
       {status === "error" && (

@@ -23,6 +23,16 @@ const TeardownRequestSchema = z.object({
       }
     }, "Please enter a valid website domain (e.g. yourbrand.com)."),
   email: z.string().trim().email("Please enter a valid work email.").max(200),
+  phone: z
+    .string()
+    .trim()
+    .max(40, "Phone number is too long.")
+    .refine(
+      (val) => val === "" || /^[+\d\s()-]{6,30}$/.test(val),
+      "Please enter a valid phone or WhatsApp number."
+    )
+    .optional()
+    .default(""),
   market: z.enum(["global", "india"]).default("global"),
   notes: z.string().trim().max(500).optional().default(""),
   companyWebsite: z.string().max(0).optional(),
@@ -76,6 +86,7 @@ export async function POST(req: NextRequest) {
       await db.insert(leads).values({
         source: "free-teardown",
         email: parsed.data.email,
+        phone: parsed.data.phone,
         websiteUrl: parsed.data.url,
         market: parsed.data.market,
         notes: parsed.data.notes,

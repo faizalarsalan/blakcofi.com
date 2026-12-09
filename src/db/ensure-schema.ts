@@ -21,6 +21,7 @@ export async function ensureSchema(): Promise<void> {
           "id" SERIAL PRIMARY KEY,
           "source" TEXT NOT NULL,
           "email" TEXT NOT NULL,
+          "phone" TEXT NOT NULL DEFAULT '',
           "website_url" TEXT NOT NULL DEFAULT '',
           "market" TEXT NOT NULL DEFAULT 'global',
           "notes" TEXT NOT NULL DEFAULT '',
@@ -28,6 +29,11 @@ export async function ensureSchema(): Promise<void> {
           "internal_notes" TEXT NOT NULL DEFAULT '',
           "created_at" TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
+      `;
+
+      await sql`
+        ALTER TABLE "leads"
+        ADD COLUMN IF NOT EXISTS "phone" TEXT NOT NULL DEFAULT '';
       `;
 
       await sql`

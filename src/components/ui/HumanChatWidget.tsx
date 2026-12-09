@@ -7,6 +7,7 @@ import { MessageCircle, X, Send, CheckCircle2 } from "lucide-react";
 export function HumanChatWidget() {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -28,7 +29,7 @@ export function HumanChatWidget() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, message, website }),
+        body: JSON.stringify({ email, phone, message, website }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -39,6 +40,7 @@ export function HumanChatWidget() {
       setStatus("sent");
       setFeedback(data.message || "Sent! We'll reply soon.");
       setEmail("");
+      setPhone("");
       setMessage("");
     } catch {
       setStatus("error");
@@ -108,8 +110,21 @@ export function HumanChatWidget() {
                   />
                 </div>
                 <div>
+                  <label htmlFor="chat-phone" className="block text-xs font-bold mb-1">
+                    Phone / WhatsApp (Optional)
+                  </label>
+                  <input
+                    id="chat-phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91 98765 43210 or +1 ..."
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-canvas)] text-xs"
+                  />
+                </div>
+                <div>
                   <label htmlFor="chat-msg" className="block text-xs font-bold mb-1">
-                    How can we help?
+                    Short Note
                   </label>
                   <textarea
                     id="chat-msg"
@@ -117,7 +132,7 @@ export function HumanChatWidget() {
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share your store URL or question..."
+                    placeholder="Share your store URL or a quick note..."
                     className="w-full px-3 py-2 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-canvas)] text-xs resize-none"
                   />
                 </div>
