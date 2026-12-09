@@ -43,10 +43,10 @@ export const CASE_STUDY_SLOTS: CaseStudySlot[] = [
     market: "India",
     brandLabel: "Ethnic Story",
     monogram: "E",
-    headline: "5x ROAS in 3 Months via 2 Audits & CRO Optimization",
-    scope: "2 Conversion Audits + CRO Optimization",
+    headline: "5x ROAS in 3 Months via 2 Audits & 16-Point CRO Overhaul",
+    scope: "2 Audits + Home, PDP & Trust CRO",
     summary:
-      "Ran two structured conversion audits and implemented CRO-first product page, trust hierarchy, and checkout optimizations—scaling paid return to 5x ROAS within 3 months.",
+      "Executed 2 deep CRO audits across Home, PDP, and Policy pages—fixing duplicate menus, full-width header/USP strips, shoppable IG feed, customer testimonials, dedicated Size Chart modal, scannable PDP copy, and verified reviews to reach 5x ROAS in 3 months.",
     metricHighlight: "5x ROAS in 3 Months",
     status: "2 Audits + CRO",
   },
