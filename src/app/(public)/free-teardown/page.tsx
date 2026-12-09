@@ -4,7 +4,7 @@ import { FreeTeardownForm } from "@/components/sections/LowerSections";
 export const metadata: Metadata = {
   title: "Free Section Redesign",
   description:
-    "Submit any page URL on your website and receive a free Figma section redesign plus conversion teardown from Blakcofi.",
+    "Submit any page URL on your website and receive a free mobile & desktop section redesign plus conversion teardown from Blakcofi.",
   alternates: {
     canonical: "/free-teardown",
   },

@@ -21,11 +21,11 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     priceIndia: "₹69,000",
     turnaround: "5 business days",
     summary:
-      "Deep conversion teardown of 1–2 high-leverage pages covering your top 10 friction points with dev-ready Figma mockups.",
+      "Deep conversion teardown of 1–2 high-leverage pages covering your top 10 friction points with custom design and development-ready builds.",
     deliverables: [
       "25+ page conversion audit deck",
       "Before & after section mockups",
-      "Mobile + desktop Figma file",
+      "Mobile + desktop design & development",
       "Loom walkthrough with priority roadmap",
     ],
     href: "/services#full-audit",
@@ -41,7 +41,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       "Top-to-bottom UX, copy hierarchy, navigation, and cart redesign for your highest-traffic D2C product or landing pages.",
     deliverables: [
       "50+ page conversion breakdown",
-      "Complete page redesign in Figma",
+      "Complete page design & development",
       "Slide-in cart & navigation upgrades",
       "Copywriting & social proof hierarchy",
     ],
@@ -59,7 +59,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       "Targeted single-touchpoint fixes for Navigation ($500), PDP Buy Box ($500), Slide Cart ($500), Checkout ($750), or Quiz ($1,500).",
     deliverables: [
       "Focused audit on one key funnel step",
-      "Redesigned mobile + desktop Figma frame",
+      "Redesigned mobile + desktop section build",
       "Implementation-ready dev annotations",
     ],
     href: "/services#mini-audits",
@@ -76,7 +76,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       "Purpose-built paid social and ad-traffic landing pages designed to spotlight hero products and lift ROAS.",
     deliverables: [
       "Kickoff strategy call with leadership",
-      "Mobile and desktop Figma layouts",
+      "Mobile & desktop design + development",
       "Reusable sections, copy & components",
       "Developer handoff specs",
     ],
@@ -241,12 +241,12 @@ export const PROCESS_PILLARS = [
   {
     title: "Fast, Async Delivery",
     description:
-      "Zero bloated status meetings. We audit, design, and walk you through every change via Loom and clean Figma files.",
+      "Zero bloated status meetings. We audit, design, and walk you through every change via Loom walkthroughs and live, production-ready builds.",
   },
   {
-    title: "Dev-Ready Figma Files",
+    title: "Design + Production Code",
     description:
-      "Every redesigned section, copy block, and mobile breakpoint is organized so your engineering team ships without guesswork.",
+      "Every redesigned section, copy block, and mobile breakpoint is built cleanly for Shopify or Next.js so you ship without guesswork.",
   },
   {
     title: "No Retainers, No Contracts",
@@ -261,7 +261,7 @@ export const FEATURE_MARQUEE_ITEMS = [
   "A Fresh CRO Perspective",
   "Boost Paid Ad ROI",
   "Zero Mandatory Meetings",
-  "Mobile + Desktop Figma",
+  "Mobile + Desktop Design & Dev",
   "Reduce Cart Abandonment",
   "India & Global Checkout UX",
   "Dev-Ready Handoff",
@@ -271,7 +271,7 @@ export const FEATURE_MARQUEE_ITEMS = [
 export const FAQ_ITEMS = [
   {
     q: "How is Blakcofi different from traditional CRO agencies?",
-    a: "Traditional agencies lock you into 6-month retainers and spend weeks in discovery calls. Blakcofi delivers fixed-scope audits, Figma-ready redesigns, and fast implementation sprints asynchronously—giving you clear deliverables in days, not quarters.",
+    a: "Traditional agencies lock you into 6-month retainers and spend weeks in discovery calls. Blakcofi delivers fixed-scope audits, custom design and development, and fast implementation sprints asynchronously—giving you clear deliverables in days, not quarters.",
   },
   {
     q: "Do you work with both Indian D2C brands and international brands?",
@@ -279,10 +279,10 @@ export const FAQ_ITEMS = [
   },
   {
     q: "What do I get in the Free Section Redesign?",
-    a: "Send us one URL from your online store. Within 2 business days, we redesign one high-impact section (like your hero or PDP buy box) in Figma and send a short conversion breakdown—completely free, no credit card required.",
+    a: "Send us one URL from your online store. Within 2 business days, we redesign one high-impact section (like your hero or PDP buy box) and send a build-ready visual mockup with a short conversion breakdown—completely free, no credit card required.",
   },
   {
     q: "Is Shopify or Next.js development included?",
-    a: "All audits and design packages include developer-ready Figma files your team can implement immediately. If you want us to build and ship the code for you, add our Shopify & Web Development sprint.",
+    a: "We handle both conversion design and full production development—from Shopify Liquid themes to custom Next.js storefronts—so you can ship directly without managing separate agencies.",
   },
 ];

@@ -64,7 +64,7 @@ export function ServicesBentoSection({
               Optimize an Existing Site
             </h3>
             <p className="text-sm sm:text-base text-[var(--text-primary)] max-w-2xl">
-              In-depth conversion analysis and Figma redesigns of your full funnel, single pages, or targeted friction points—from a PDP buy box to your entire store.
+              In-depth conversion analysis and redesign + development of your full funnel, single pages, or targeted friction points—from a PDP buy box to your entire store.
             </p>
           </div>
 
@@ -135,7 +135,7 @@ export function ServicesBentoSection({
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-medium pt-1">
             {[
               "3-week fast delivery",
-              "Mobile & desktop Figma layouts",
+              "Mobile & desktop design + development",
               "Reusable sections & copy assets",
               "Kickoff strategy session",
             ].map((item) => (

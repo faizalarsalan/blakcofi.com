@@ -89,7 +89,7 @@ export function Navbar({
                         {market === "india"
                           ? creatives.priceFullAuditIndia
                           : creatives.priceFullAuditGlobal}{" "}
-                        · 25+ page deck &amp; Figma
+                        · 25+ page deck &amp; build specs
                       </div>
                     </Link>
                     <Link

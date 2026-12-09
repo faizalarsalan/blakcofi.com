@@ -42,7 +42,7 @@ export function HeroSection({ creatives }: { creatives: SiteCreativesPayload }) 
           </div>
 
           <p className="text-sm text-[var(--text-muted)]">
-            100% Free section teardown available · No credit card required · Async Figma + Loom delivery
+            100% Free section teardown available · No credit card required · Async design, dev + Loom delivery
           </p>
         </div>
 

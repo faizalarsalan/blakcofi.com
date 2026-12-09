@@ -615,7 +615,7 @@ export function FashionPageClient() {
               Included in every free teardown
             </div>
             {[
-              "1 redesigned mobile + desktop section in Figma",
+              "1 redesigned & build-ready mobile + desktop section",
               "Top UX leaks hurting paid ad ROAS",
               "Delivered async in 48 hours",
             ].map((item) => (

@@ -75,7 +75,7 @@ export default async function HomePage() {
               India (₹ INR) &amp; Global ($ USD)
             </span>
             <span className="px-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-              Async Figma + Loom Delivery
+              Async Design, Dev + Loom Delivery
             </span>
           </div>
         </div>
