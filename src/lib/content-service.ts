@@ -45,7 +45,6 @@ export const DEFAULT_CREATIVES: SiteCreativesPayload = {
 };
 
 export interface PublicCaseStudy extends CaseStudySlot {
-  metricHighlight?: string;
   coverImageUrl?: string;
   beforeImageUrl?: string;
   afterImageUrl?: string;
@@ -91,6 +90,7 @@ export const getPublishedCaseStudies = unstable_cache(
         category: row.category,
         market: row.market === "India" ? "India" : "Global",
         brandLabel: row.brandLabel,
+        monogram: row.brandLabel.trim().charAt(0).toUpperCase() || "B",
         headline: row.headline,
         scope: row.scope,
         summary: row.summary,
@@ -98,7 +98,7 @@ export const getPublishedCaseStudies = unstable_cache(
         coverImageUrl: row.coverImageUrl,
         beforeImageUrl: row.beforeImageUrl,
         afterImageUrl: row.afterImageUrl,
-        status: "Ready for Bear Data",
+        status: row.metricHighlight || "Verified Case Study",
       }));
     } catch {
       return CASE_STUDY_SLOTS;

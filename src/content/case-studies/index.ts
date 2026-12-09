@@ -3,81 +3,142 @@ export interface CaseStudySlot {
   category: string;
   market: "India" | "Global";
   brandLabel: string;
+  monogram: string;
   headline: string;
   scope: string;
   summary: string;
-  status: "Ready for Bear Data" | "Template Slot";
+  metricHighlight: string;
+  status: string;
 }
 
+export const PORTFOLIO_CLIENT_NAMES = [
+  "Ethnic Story",
+  "Predator Perfume",
+  "Adam Spirit",
+  "White Muds",
+  "Supreem Superfoods",
+  "Bitamin Naturals",
+  "Mayura Group",
+  "BM Glasstech",
+  "TrendsRB",
+  "Skyrubys",
+  "Petheal",
+  "Bitsyboxy",
+  "Avolay",
+  "Dryorchids",
+  "Sarlaxmi",
+  "Sanaff",
+  "Irorun",
+  "Sparkvitals",
+] as const;
+
 /**
- * Structured slots for rebranded Bear -> Blakcofi case studies.
- * Replace `brandLabel`, `headline`, and `summary` with your verified Bear portfolio metrics & client visuals in `assets/case-studies/`.
+ * Verified portfolio case studies (Brand Bear past work rebranded to Blakcofi + Ethnic Story).
+ * Any case studies published in admin.blakcofi.com override this list on the live site.
  */
 export const CASE_STUDY_SLOTS: CaseStudySlot[] = [
   {
-    slug: "bear-slot-d2c-apparel",
-    category: "D2C Apparel",
+    slug: "ethnic-story-roas-cro",
+    category: "Ethnic D2C Apparel",
     market: "India",
-    brandLabel: "Bear Portfolio Slot 01",
-    headline: "Mobile PDP & Size-Guide Clarity Overhaul",
-    scope: "Full Conversion Audit + Slide Cart",
+    brandLabel: "Ethnic Story",
+    monogram: "E",
+    headline: "5x ROAS in 3 Months via 2 Audits & CRO Optimization",
+    scope: "2 Conversion Audits + CRO Optimization",
     summary:
-      "Rebranded Bear case study slot ready for verified Indian D2C apparel metrics and before/after screenshots.",
-    status: "Ready for Bear Data",
+      "Ran two structured conversion audits and implemented CRO-first product page, trust hierarchy, and checkout optimizations—scaling paid return to 5x ROAS within 3 months.",
+    metricHighlight: "5x ROAS in 3 Months",
+    status: "2 Audits + CRO",
   },
   {
-    slug: "bear-slot-beauty-skincare",
-    category: "Beauty & Skincare",
-    market: "Global",
-    brandLabel: "Bear Portfolio Slot 02",
-    headline: "Subscription Buy-Box & Routine Bundle Redesign",
-    scope: "Pro Page CRO Redesign",
-    summary:
-      "Rebranded Bear case study slot ready for verified global skincare before/after visuals and conversion figures.",
-    status: "Ready for Bear Data",
-  },
-  {
-    slug: "bear-slot-food-bev",
-    category: "Food & Beverage",
+    slug: "predator-perfume",
+    category: "Luxury Fragrance",
     market: "India",
-    brandLabel: "Bear Portfolio Slot 03",
-    headline: "First-Screen Offer & UPI Checkout Trust Flow",
-    scope: "Landing Page + Checkout Mini",
+    brandLabel: "Predator Perfume",
+    monogram: "P",
+    headline: "3.7% CVR Custom Storefront for a 1M+ Creator Audience",
+    scope: "Custom Single-SKU Shopify Build",
     summary:
-      "Rebranded Bear case study slot ready for D2C F&B portfolio screens and approved founder quote.",
-    status: "Ready for Bear Data",
+      "Replaced a generic theme with a dark editorial single-product Shopify store, cinematic scroll storytelling, and impulse-confidence checkout—converting at 3.7% (2x industry average).",
+    metricHighlight: "3.7% CVR (2x Avg)",
+    status: "Sub-2s Load",
   },
   {
-    slug: "bear-slot-electronics-d2c",
-    category: "Consumer Electronics",
-    market: "Global",
-    brandLabel: "Bear Portfolio Slot 04",
-    headline: "Product Comparison & Bundle Funnel Simplification",
-    scope: "Full Site Redesign",
-    summary:
-      "Rebranded Bear case study slot ready for international D2C consumer electronics conversion outcomes.",
-    status: "Ready for Bear Data",
-  },
-  {
-    slug: "bear-slot-home-lifestyle",
-    category: "Home & Lifestyle",
-    market: "Global",
-    brandLabel: "Bear Portfolio Slot 05",
-    headline: "Visual Mega-Menu & High-AOV Cart Upsells",
-    scope: "Navigation + Cart Mini Audits",
-    summary:
-      "Rebranded Bear case study slot ready for home goods before/after portfolio media.",
-    status: "Ready for Bear Data",
-  },
-  {
-    slug: "bear-slot-wellness-supplement",
-    category: "Health & Wellness",
+    slug: "adam-spirit",
+    category: "Premium Fragrance",
     market: "India",
-    brandLabel: "Bear Portfolio Slot 06",
-    headline: "Paid Social Landing Page & Ingredient Proof Stack",
-    scope: "D2C Landing Page Sprint",
+    brandLabel: "Adam Spirit",
+    monogram: "A",
+    headline: "Premium Fragrance Rebuild Lifting CVR 28% in 60 Days",
+    scope: "Shopify Redesign + Gift Upsell Flow",
     summary:
-      "Rebranded Bear case study slot ready for wellness D2C campaign results.",
-    status: "Ready for Bear Data",
+      "Rebuilt product storytelling, visual trust signals, and a gift-set checkout upsell flow so buyers felt confident at the premium price point—driving +28% CVR and +22% revenue.",
+    metricHighlight: "+28% CVR Lift",
+    status: "+22% Revenue",
+  },
+  {
+    slug: "white-muds",
+    category: "Organic Skincare",
+    market: "India",
+    brandLabel: "White Muds",
+    monogram: "W",
+    headline: "Editorial Skincare Identity Lifting Return Rate 27%",
+    scope: "Editorial Storefront + Buyer Copy",
+    summary:
+      "Replaced a lookalike beige template with typography-led layouts, ingredient spotlights, and benefit-first copy—lifting CVR by 19% and repeat purchase rate by 27%.",
+    metricHighlight: "+19% CVR",
+    status: "+27% Return Rate",
+  },
+  {
+    slug: "supreem-superfoods",
+    category: "Health & Nutrition",
+    market: "India",
+    brandLabel: "Supreem Superfoods",
+    monogram: "S",
+    headline: "Science-Backed Proof Architecture Beating Launch Goals 25%",
+    scope: "CRO Architecture + Cart Subscriptions",
+    summary:
+      "Turned an 80% PDP bounce rate around with ingredient science sections, scroll-depth proof, and a cart subscription upsell—exceeding month-3 revenue targets by 25% with 18% subs.",
+    metricHighlight: "+25% Revenue",
+    status: "18% Sub Rate",
+  },
+  {
+    slug: "bitamin-naturals",
+    category: "Natural Supplements",
+    market: "India",
+    brandLabel: "Bitamin Naturals",
+    monogram: "B",
+    headline: "Lab-Certified Trust & Bundle Engine Driving +25% AOV",
+    scope: "Trust Architecture + PDP Bundles",
+    summary:
+      "Transformed a 0.8% CVR storefront using lab certification displays, sourcing transparency, ingredient education, and PDP bundle recommendations—lifting AOV 25% and repeat orders 33%.",
+    metricHighlight: "+25% AOV",
+    status: "+33% Repeat",
+  },
+  {
+    slug: "mayura-group",
+    category: "Real Estate Lead Gen",
+    market: "India",
+    brandLabel: "Mayura Group",
+    monogram: "M",
+    headline: "4x Qualified Lead Volume via Pre-Qualifying Funnel",
+    scope: "Corporate Brand Site + Enquiry Funnel",
+    summary:
+      "Replaced an outdated site with immersive property showcases, prominent developer credentials, and a multi-step enquiry funnel—quadrupling qualified inbound leads within 60 days.",
+    metricHighlight: "4x Lead Volume",
+    status: "+60% Enquiries",
+  },
+  {
+    slug: "bm-glasstech",
+    category: "Industrial B2B",
+    market: "Global",
+    brandLabel: "BM Glasstech",
+    monogram: "G",
+    headline: "3x Inbound B2B Enquiries via Technical Specs & RFQ Flow",
+    scope: "Product Catalogue + RFQ Funnel + SEO",
+    summary:
+      "Built a structured technical catalogue with compliance badges, client proof, high-intent manufacturer SEO, and an RFQ quote flow—tripling inbound B2B enquiries in under 3 months.",
+    metricHighlight: "3x B2B Leads",
+    status: "+45% Enquiries",
   },
 ];

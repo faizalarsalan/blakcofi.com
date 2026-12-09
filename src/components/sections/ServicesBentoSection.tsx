@@ -155,12 +155,22 @@ export function ServicesBentoSection({
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-xl border border-dashed border-[var(--border-ink)] bg-[var(--bg-canvas)] p-6 text-center space-y-2">
-          <div className="text-sm font-bold">Manage Creatives in Admin</div>
-          <p className="text-xs text-[var(--text-muted)]">
-            Upload your Bear → Blakcofi case study covers and before/after visuals directly from{" "}
-            <code className="font-mono">admin.blakcofi.com</code>.
+        <div className="lg:col-span-5 rounded-xl bg-[var(--bg-ink)] text-[var(--text-on-dark)] p-6 space-y-3">
+          <div className="text-xs font-semibold text-[var(--text-on-dark-muted)]">
+            Featured CRO Sprint — Ethnic Story
+          </div>
+          <div className="text-3xl font-extrabold text-[var(--bg-mint)]">
+            5x ROAS in 3 Months
+          </div>
+          <p className="text-xs text-[var(--text-on-dark-muted)] leading-relaxed">
+            Delivered 2 conversion audits and CRO-based PDP, cart, and checkout optimizations—scaling paid efficiency to 5x ROAS.
           </p>
+          <Link
+            href="/work"
+            className="inline-block text-xs font-bold text-[var(--accent)] underline"
+          >
+            View all 8 case studies
+          </Link>
         </div>
       </div>
 

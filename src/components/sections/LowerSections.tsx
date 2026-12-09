@@ -10,6 +10,7 @@ import {
   FAQ_ITEMS,
 } from "@/lib/site-data";
 import type { PublicCaseStudy } from "@/lib/content-service";
+import { PORTFOLIO_CLIENT_NAMES } from "@/content/case-studies";
 import { useMarket } from "@/lib/market-context";
 
 export function FreeTeardownForm({ compact = false }: { compact?: boolean }) {
@@ -222,15 +223,15 @@ export function LowerSections({
         </div>
       </section>
 
-      {/* Section 8: Rebranded Bear -> Blakcofi Case Studies */}
+      {/* Section 8: Verified Portfolio Case Studies */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl font-extrabold">
-              Actionable Recommendations Built to Lift CVR, AOV &amp; LTV
+            <h2 className="text-3xl sm:text-4xl font-extrabold min-w-0">
+              Actionable Recommendations Built to Lift CVR, AOV &amp; ROAS
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-muted)]">
-              Structured portfolio slots ready for your rebranded Bear → Blakcofi case studies across India and global markets.
+              Verified D2C &amp; brand teardowns, custom builds, and CRO sprints across India and global markets.
             </p>
           </div>
 
@@ -262,18 +263,11 @@ export function LowerSections({
           {visibleCases.map((item) => (
             <article
               key={item.slug}
-              className="card-framed rounded-2xl bg-[var(--bg-surface)] p-5 flex flex-col justify-between gap-5"
+              className="card-framed rounded-2xl bg-[var(--bg-surface)] overflow-hidden flex flex-col justify-between"
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="px-2.5 py-1 rounded-full bg-[var(--bg-canvas)] border border-[var(--border-subtle)]">
-                    {item.category}
-                  </span>
-                  <span className="text-[var(--accent)]">{item.market}</span>
-                </div>
-
+              <div>
                 {item.coverImageUrl ? (
-                  <div className="relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] h-40 overflow-hidden">
+                  <div className="relative h-44 bg-[var(--bg-canvas)] border-b border-[var(--border-subtle)]">
                     <Image
                       src={item.coverImageUrl}
                       alt={item.headline}
@@ -283,27 +277,58 @@ export function LowerSections({
                     />
                   </div>
                 ) : (
-                  <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] h-36 flex flex-col items-center justify-center p-4 text-center">
-                    <div className="text-xs font-bold text-[var(--text-primary)]">
-                      {item.brandLabel}
+                  <div className="bg-[var(--bg-ink)] text-[var(--text-on-dark)] px-5 py-5 border-b border-[var(--border-ink)] flex items-end justify-between gap-4">
+                    <div className="space-y-1 min-w-0">
+                      <div className="text-xs text-[var(--text-on-dark-muted)]">
+                        {item.category}
+                      </div>
+                      <div className="text-base font-extrabold truncate">
+                        {item.brandLabel}
+                      </div>
+                      <div className="inline-block px-2.5 py-0.5 rounded-full bg-[var(--bg-mint)] text-[var(--status-lift)] text-xs font-bold">
+                        {item.metricHighlight || item.status}
+                      </div>
                     </div>
-                    <div className="text-xs text-[var(--text-muted)] mt-1">
-                      Upload cover in <code className="font-mono">admin.blakcofi.com</code>
-                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="text-5xl font-extrabold leading-none text-[var(--accent)] select-none shrink-0"
+                    >
+                      {item.monogram}
+                    </span>
                   </div>
                 )}
 
-                <h3 className="text-lg font-extrabold leading-snug">
-                  {item.headline}
-                </h3>
-                <p className="text-xs text-[var(--text-muted)]">{item.summary}</p>
+                <div className="p-5 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
+                    <span>{item.brandLabel}</span>
+                    <span className="text-[var(--accent)] font-bold">{item.market}</span>
+                  </div>
+                  <h3 className="text-lg font-extrabold leading-snug min-w-0">
+                    {item.headline}
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
               </div>
 
-              <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-semibold">
-                <span>{item.scope}</span>
-                <span className="text-[var(--status-lift)]">{item.status}</span>
+              <div className="px-5 py-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+                <span className="truncate">{item.scope}</span>
+                <span className="text-[var(--status-lift)] font-bold shrink-0">
+                  {item.status}
+                </span>
               </div>
             </article>
+          ))}
+        </div>
+
+        {/* Real Portfolio Client Strip */}
+        <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-bold text-[var(--text-muted)]">
+          <span className="text-[var(--text-primary)]">Brands built &amp; audited:</span>
+          {PORTFOLIO_CLIENT_NAMES.map((brand) => (
+            <span key={brand} className="whitespace-nowrap">
+              {brand}
+            </span>
           ))}
         </div>
       </section>

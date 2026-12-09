@@ -20,11 +20,11 @@ export function WorkGalleryClient({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
-          <h1 className="text-3xl sm:text-5xl font-extrabold">
-            Case Studies &amp; Rebranded Work
+          <h1 className="text-3xl sm:text-5xl font-extrabold min-w-0">
+            Case Studies &amp; Past Work
           </h1>
           <p className="text-base sm:text-lg text-[var(--text-muted)]">
-            Bear → Blakcofi conversion teardowns and store redesigns across India and global markets.
+            Verified conversion teardowns, custom Shopify builds, and CRO sprints across India and global markets.
           </p>
         </div>
 
@@ -50,16 +50,11 @@ export function WorkGalleryClient({
         {filtered.map((item) => (
           <article
             key={item.slug}
-            className="card-framed rounded-2xl bg-[var(--bg-surface)] p-6 flex flex-col justify-between gap-4"
+            className="card-framed rounded-2xl bg-[var(--bg-surface)] overflow-hidden flex flex-col justify-between"
           >
-            <div className="space-y-3">
-              <div className="flex justify-between text-xs font-bold">
-                <span>{item.category}</span>
-                <span className="text-[var(--accent)]">{item.market}</span>
-              </div>
-
+            <div>
               {item.coverImageUrl ? (
-                <div className="relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] h-44 overflow-hidden">
+                <div className="relative h-48 bg-[var(--bg-canvas)] border-b border-[var(--border-subtle)]">
                   <Image
                     src={item.coverImageUrl}
                     alt={item.headline}
@@ -69,27 +64,46 @@ export function WorkGalleryClient({
                   />
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] h-40 flex flex-col items-center justify-center p-4 text-center">
-                  <div className="text-sm font-bold">{item.brandLabel}</div>
-                  <div className="text-xs text-[var(--text-muted)] mt-1">
-                    Manage creatives in{" "}
-                    <code className="font-mono">admin.blakcofi.com</code>
+                <div className="bg-[var(--bg-ink)] text-[var(--text-on-dark)] px-6 py-5 border-b border-[var(--border-ink)] flex items-end justify-between gap-4">
+                  <div className="space-y-1 min-w-0">
+                    <div className="text-xs text-[var(--text-on-dark-muted)]">
+                      {item.category}
+                    </div>
+                    <div className="text-lg font-extrabold truncate">
+                      {item.brandLabel}
+                    </div>
+                    {(item.metricHighlight || item.status) && (
+                      <div className="inline-block px-2.5 py-0.5 rounded-full bg-[var(--bg-mint)] text-[var(--status-lift)] text-xs font-bold">
+                        {item.metricHighlight || item.status}
+                      </div>
+                    )}
                   </div>
+                  <span
+                    aria-hidden="true"
+                    className="text-5xl font-extrabold leading-none text-[var(--accent)] select-none shrink-0"
+                  >
+                    {item.monogram}
+                  </span>
                 </div>
               )}
 
-              {item.metricHighlight && (
-                <div className="inline-block px-2.5 py-0.5 rounded-full bg-[var(--bg-mint)] text-[var(--status-lift)] text-xs font-bold">
-                  {item.metricHighlight}
+              <div className="p-6 space-y-3">
+                <div className="flex justify-between text-xs font-bold">
+                  <span className="text-[var(--text-muted)]">{item.brandLabel}</span>
+                  <span className="text-[var(--accent)]">{item.market}</span>
                 </div>
-              )}
 
-              <h2 className="text-xl font-extrabold">{item.headline}</h2>
-              <p className="text-sm text-[var(--text-muted)]">{item.summary}</p>
+                <h2 className="text-xl font-extrabold leading-snug min-w-0">
+                  {item.headline}
+                </h2>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                  {item.summary}
+                </p>
+              </div>
             </div>
-            <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-semibold">
-              <span>{item.scope}</span>
-              <Link href="/free-teardown" className="text-[var(--accent)] underline">
+            <div className="px-6 py-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-semibold">
+              <span className="truncate">{item.scope}</span>
+              <Link href="/free-teardown" className="text-[var(--accent)] underline shrink-0">
                 Request Similar Audit
               </Link>
             </div>

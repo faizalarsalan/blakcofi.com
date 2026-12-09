@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Upload, Trash2, Eye, EyeOff } from "lucide-react";
+import { Upload, Trash2, Eye, EyeOff, Download } from "lucide-react";
+import { CASE_STUDY_SLOTS } from "@/content/case-studies";
 
 interface CaseStudyItem {
   id: number;
@@ -23,6 +24,7 @@ export default function AdminCaseStudiesPage() {
   const [items, setItems] = useState<CaseStudyItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploadingField, setUploadingField] = useState<string | null>(null);
+  const [importingDefaults, setImportingDefaults] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -125,6 +127,42 @@ export default function AdminCaseStudiesPage() {
   const deleteItem = async (id: number) => {
     await fetch(`/api/admin/case-studies?id=${id}`, { method: "DELETE" });
     setItems((prev) => prev.filter((c) => c.id !== id));
+  };
+
+  const handleImportDefaults = async () => {
+    setImportingDefaults(true);
+    setError("");
+    setMessage("");
+    try {
+      for (let i = 0; i < CASE_STUDY_SLOTS.length; i++) {
+        const slot = CASE_STUDY_SLOTS[i];
+        await fetch("/api/admin/case-studies", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            slug: slot.slug,
+            brandLabel: slot.brandLabel,
+            category: slot.category,
+            market: slot.market,
+            headline: slot.headline,
+            scope: slot.scope,
+            summary: slot.summary,
+            metricHighlight: slot.metricHighlight,
+            coverImageUrl: "",
+            beforeImageUrl: "",
+            afterImageUrl: "",
+            sortOrder: i,
+            published: true,
+          }),
+        });
+      }
+      await loadItems();
+      setMessage("Imported all 8 portfolio case studies (Brand Bear + Ethnic Story).");
+    } catch {
+      setError("Failed to import default portfolio case studies.");
+    } finally {
+      setImportingDefaults(false);
+    }
   };
 
   return (
@@ -309,9 +347,22 @@ export default function AdminCaseStudiesPage() {
         {loading ? (
           <p className="text-xs text-[var(--text-muted)]">Loading...</p>
         ) : items.length === 0 ? (
-          <p className="text-xs text-[var(--text-muted)]">
-            No custom case studies saved in Postgres yet (public site is displaying default Bear slots until you add your first one above).
-          </p>
+          <div className="card-framed rounded-2xl bg-[var(--bg-surface)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs text-[var(--text-muted)]">
+              No custom case studies saved in Postgres yet — the live site is currently displaying all 8 built-in Brand Bear + Ethnic Story case studies. Import them here to customize or attach cover images.
+            </p>
+            <button
+              type="button"
+              onClick={handleImportDefaults}
+              disabled={importingDefaults}
+              className="btn-offset inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--bg-mint)] text-[var(--text-primary)] text-xs font-bold shrink-0 disabled:opacity-60"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>
+                {importingDefaults ? "Importing..." : "Import 8 Portfolio Case Studies"}
+              </span>
+            </button>
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {items.map((item) => (
