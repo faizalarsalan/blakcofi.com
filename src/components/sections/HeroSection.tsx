@@ -73,7 +73,6 @@ export function HeroSection({ creatives }: { creatives: SiteCreativesPayload }) 
                   src="/case-studies/ethnic-story-pdp.png"
                   alt="Ethnic Story optimized product detail page"
                   fill
-                  priority
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover object-top"
                 />

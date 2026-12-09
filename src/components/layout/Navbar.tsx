@@ -187,6 +187,7 @@ export function Navbar({
                 onClick={() =>
                   setOpenMenu(openMenu === "results" ? null : "results")
                 }
+                aria-haspopup="menu"
                 aria-expanded={openMenu === "results"}
                 className="flex items-center gap-1 px-2.5 py-1.5 rounded-full hover:bg-[var(--bg-canvas)] transition-colors whitespace-nowrap"
               >
@@ -302,6 +303,20 @@ export function Navbar({
               className="block py-2 font-semibold border-b border-[var(--border-subtle)]"
             >
               Case Studies
+            </Link>
+            <Link
+              href="/pages/fashion"
+              onClick={() => setMobileOpen(false)}
+              className="block py-2 font-semibold border-b border-[var(--border-subtle)]"
+            >
+              Fashion CRO
+            </Link>
+            <Link
+              href="/pages/supplements"
+              onClick={() => setMobileOpen(false)}
+              className="block py-2 font-semibold border-b border-[var(--border-subtle)]"
+            >
+              Supplements CRO
             </Link>
             <Link
               href="/book"

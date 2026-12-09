@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { z } from "zod";
 import { getDb, isDatabaseConfigured } from "@/db";
 import { ensureSchema } from "@/db/ensure-schema";
@@ -95,14 +95,16 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    await sendLeadAlert({
-      source: "free-teardown",
-      email: parsed.data.email,
-      phone: parsed.data.phone,
-      websiteUrl: parsed.data.url,
-      market: parsed.data.market,
-      notes: parsed.data.notes,
-    });
+    after(() =>
+      sendLeadAlert({
+        source: "free-teardown",
+        email: parsed.data.email,
+        phone: parsed.data.phone,
+        websiteUrl: parsed.data.url,
+        market: parsed.data.market,
+        notes: parsed.data.notes,
+      })
+    );
 
     return NextResponse.json({
       ok: true,
