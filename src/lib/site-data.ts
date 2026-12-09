@@ -106,6 +106,7 @@ export interface BeforeAfterSlide {
   title: string;
   pageType: string;
   marketFocus: string;
+  afterImageUrl?: string;
   beforeIssues: string[];
   afterFixes: string[];
   beforeLayout: {
@@ -128,6 +129,7 @@ export const BEFORE_AFTER_SLIDES: BeforeAfterSlide[] = [
     title: "PDP Buy Box & Mobile Trust Hierarchy",
     pageType: "Product Detail Page",
     marketFocus: "D2C · India & Global",
+    afterImageUrl: "/case-studies/ethnic-story-pdp.png",
     beforeIssues: [
       "Price, shade selector & delivery info buried below fold",
       "Generic 'Add to Cart' competing with secondary links",
@@ -156,6 +158,7 @@ export const BEFORE_AFTER_SLIDES: BeforeAfterSlide[] = [
     title: "Slide-Out Cart & Free Shipping Bar",
     pageType: "Cart Drawer",
     marketFocus: "Shopify / D2C",
+    afterImageUrl: "/case-studies/ethnic-story-cart-aov.jpg",
     beforeIssues: [
       "Empty white space below single item in cart drawer",
       "Hidden discount & shipping costs until checkout step 2",
@@ -184,6 +187,7 @@ export const BEFORE_AFTER_SLIDES: BeforeAfterSlide[] = [
     title: "Paid-Ad Landing Page Above-the-Fold",
     pageType: "Landing Page Hero",
     marketFocus: "Meta & Google Ads Traffic",
+    afterImageUrl: "/case-studies/supreem-superfoods-hero.png",
     beforeIssues: [
       "Vague brand slogan that ignores why the shopper clicked",
       "3 competing buttons in the hero fighting for attention",
@@ -212,6 +216,7 @@ export const BEFORE_AFTER_SLIDES: BeforeAfterSlide[] = [
     title: "Navigation & Category Discovery",
     pageType: "Header & Mega Menu",
     marketFocus: "Multi-SKU Storefronts",
+    afterImageUrl: "/case-studies/ethnic-story-hero.png",
     beforeIssues: [
       "11 top-level nav links wrapping onto two lines",
       "Shoppers forced to guess internal collection names",

@@ -2,7 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { useMarket } from "@/lib/market-context";
 import type { SiteCreativesPayload } from "@/lib/content-service";
 
@@ -46,72 +47,62 @@ export function HeroSection({ creatives }: { creatives: SiteCreativesPayload }) 
           </p>
         </div>
 
-        {/* Right Column: Live Audit Wireframe Specimen */}
-        <div className="lg:col-span-6">
-          <div className="card-framed rounded-2xl bg-[var(--bg-surface)] p-5 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 text-sm">
-              <span className="font-bold">Blakcofi PDP Conversion Audit</span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-mint)] text-[var(--status-lift)] font-semibold text-xs">
-                After Redesign
+        {/* Right Column: Live Client Conversion Proof */}
+        <div className="lg:col-span-6 relative pb-10 sm:pb-12">
+          <div className="card-framed rounded-2xl bg-[var(--bg-surface)] overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3 text-xs sm:text-sm">
+              <span className="font-bold">Ethnic Story — Live Storefront</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-mint)] text-[var(--status-lift)] font-bold text-xs">
+                5x ROAS in 3 Months
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
-              <div className="sm:col-span-5 rounded-xl bg-[var(--bg-peach)] border border-[var(--border-subtle)] p-4 flex flex-col justify-between min-h-48">
-                <div className="text-xs font-semibold text-[var(--accent)]">
-                  Visual Proof Stack
-                </div>
-                <div className="my-auto py-4 text-center space-y-1">
-                  <div className="w-16 h-16 mx-auto rounded-2xl bg-[var(--bg-ink)] text-[var(--text-on-dark)] flex items-center justify-center font-extrabold text-xl">
-                    b.
-                  </div>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    Hero Pack · Mobile 1st
-                  </div>
-                </div>
-                <div className="grid grid-cols-3 gap-1.5">
-                  <div className="h-2 rounded bg-[var(--border-ink)]" />
-                  <div className="h-2 rounded bg-[var(--border-subtle)]" />
-                  <div className="h-2 rounded bg-[var(--border-subtle)]" />
-                </div>
+            <div className="grid grid-cols-2 border-b border-[var(--border-subtle)]">
+              <div className="relative aspect-[4/3] border-r border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+                <Image
+                  src="/case-studies/ethnic-story-hero.png"
+                  alt="Ethnic Story optimized homepage hero"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  className="object-cover object-top"
+                />
               </div>
-
-              <div className="sm:col-span-7 flex flex-col justify-between space-y-3">
-                <div className="space-y-1.5">
-                  <div className="text-xs font-semibold text-[var(--status-lift)]">
-                    Clear Benefit Above Fold
-                  </div>
-                  <div className="text-lg font-extrabold leading-snug">
-                    Daily Focus Starter Kit
-                  </div>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    Single-sentence value proposition + scannable pack selector replaces 4 lines of buried copy.
-                  </p>
-                </div>
-
-                <ul className="space-y-1.5 text-xs text-[var(--text-primary)]">
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[var(--status-lift)] shrink-0" aria-hidden="true" />
-                    <span>
-                      {market === "india"
-                        ? "UPI, Cards & COD trust clarity before checkout"
-                        : "Shipping ETA & guarantee surfaced next to price"}
-                    </span>
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[var(--status-lift)] shrink-0" aria-hidden="true" />
-                    <span>Zero competing buttons around primary CTA</span>
-                  </li>
-                </ul>
-
-                <div className="pt-1">
-                  <div className="w-full py-2.5 px-4 rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] text-center text-sm font-bold">
-                    {market === "india" ? "Add to Bag — ₹1,499" : "Add to Bag — $48"}
-                  </div>
-                </div>
+              <div className="relative aspect-[4/3] bg-[var(--bg-canvas)]">
+                <Image
+                  src="/case-studies/ethnic-story-pdp.png"
+                  alt="Ethnic Story optimized product detail page"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  className="object-cover object-top"
+                />
               </div>
             </div>
+
+            <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+              <span className="text-[var(--text-muted)]">
+                {market === "india"
+                  ? "2 CRO Audits + PDP, Size Finder & Cart AOV"
+                  : "Full Homepage, PDP & Checkout Optimization"}
+              </span>
+              <Link href="/pages/fashion" className="text-[var(--accent)] font-bold underline">
+                See the redesign
+              </Link>
+            </div>
           </div>
+
+          <aside
+            aria-label="Featured conversion result"
+            className="card-framed rounded-2xl bg-[var(--bg-surface)] p-4 sm:max-w-xs sm:ml-auto sm:-mt-8 relative z-10 space-y-1"
+          >
+            <div className="text-xs font-extrabold text-[var(--accent)]">
+              Verified Portfolio Proof
+            </div>
+            <p className="text-xs font-semibold text-[var(--text-primary)] leading-snug">
+              3.7% CVR on Predator Perfume &amp; 5x ROAS on Ethnic Story across India &amp; Global D2C builds.
+            </p>
+          </aside>
         </div>
       </div>
     </section>

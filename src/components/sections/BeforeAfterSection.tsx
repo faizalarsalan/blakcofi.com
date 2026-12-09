@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, ArrowLeftRight } from "lucide-react";
 import { BEFORE_AFTER_SLIDES } from "@/lib/site-data";
 
@@ -111,17 +112,29 @@ export function BeforeAfterSection() {
                     <span>After Blakcofi</span>
                     <span>Conversion Ready</span>
                   </div>
-                  <div className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-ink)] p-3 space-y-2 text-xs">
-                    <div className="font-semibold text-[var(--text-primary)] truncate">
-                      {slide.afterLayout.header}
+                  {slide.afterImageUrl ? (
+                    <div className="relative h-32 rounded-lg overflow-hidden border border-[var(--border-ink)] bg-[var(--bg-surface)]">
+                      <Image
+                        src={slide.afterImageUrl}
+                        alt={`${slide.title} redesigned storefront example`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 25vw"
+                        className="object-cover object-top"
+                      />
                     </div>
-                    <p className="text-[var(--text-primary)]">
-                      {slide.afterLayout.primaryText}
-                    </p>
-                    <div className="py-1.5 px-3 rounded bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-center">
-                      {slide.afterLayout.ctaLabel}
+                  ) : (
+                    <div className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-ink)] p-3 space-y-2 text-xs">
+                      <div className="font-semibold text-[var(--text-primary)] truncate">
+                        {slide.afterLayout.header}
+                      </div>
+                      <p className="text-[var(--text-primary)]">
+                        {slide.afterLayout.primaryText}
+                      </p>
+                      <div className="py-1.5 px-3 rounded bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-center">
+                        {slide.afterLayout.ctaLabel}
+                      </div>
                     </div>
-                  </div>
+                  )}
                   <ul className="space-y-1 text-xs text-[var(--text-primary)]">
                     {slide.afterFixes.map((fix) => (
                       <li key={fix}>✓ {fix}</li>

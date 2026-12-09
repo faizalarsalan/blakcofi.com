@@ -116,6 +116,8 @@ export function Footer({ isAdminHost = false }: { isAdminHost?: boolean }) {
                   <ul className="space-y-2 text-[var(--text-on-dark-muted)]">
                     <li><Link href="/free-teardown" className="hover:text-[var(--text-on-dark)]">Try Blakcofi Free</Link></li>
                     <li><Link href="/work" className="hover:text-[var(--text-on-dark)]">Case Studies</Link></li>
+                    <li><Link href="/pages/fashion" className="hover:text-[var(--text-on-dark)]">Fashion CRO</Link></li>
+                    <li><Link href="/pages/supplements" className="hover:text-[var(--text-on-dark)]">Supplements CRO</Link></li>
                     <li><Link href="/#faq" className="hover:text-[var(--text-on-dark)]">FAQs</Link></li>
                   </ul>
                 </div>

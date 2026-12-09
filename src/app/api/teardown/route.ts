@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getDb, isDatabaseConfigured } from "@/db";
 import { ensureSchema } from "@/db/ensure-schema";
 import { leads } from "@/db/schema";
+import { sendLeadAlert } from "@/lib/notify";
 
 const TeardownRequestSchema = z.object({
   url: z
@@ -93,6 +94,15 @@ export async function POST(req: NextRequest) {
         status: "new",
       });
     }
+
+    await sendLeadAlert({
+      source: "free-teardown",
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      websiteUrl: parsed.data.url,
+      market: parsed.data.market,
+      notes: parsed.data.notes,
+    });
 
     return NextResponse.json({
       ok: true,

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getDb, isDatabaseConfigured } from "@/db";
 import { ensureSchema } from "@/db/ensure-schema";
 import { leads } from "@/db/schema";
+import { sendLeadAlert } from "@/lib/notify";
 
 const ContactSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address.").max(200),
@@ -75,6 +76,14 @@ export async function POST(req: NextRequest) {
         status: "new",
       });
     }
+
+    await sendLeadAlert({
+      source: "human-chat",
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      market: "global",
+      notes: parsed.data.message,
+    });
 
     return NextResponse.json({
       ok: true,

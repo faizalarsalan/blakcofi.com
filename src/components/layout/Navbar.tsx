@@ -177,12 +177,59 @@ export function Navbar({
               Shopify &amp; Web Dev
             </Link>
 
-            <Link
-              href="/work"
-              className="px-2.5 py-1.5 rounded-full hover:bg-[var(--bg-canvas)] transition-colors whitespace-nowrap"
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenMenu("results")}
+              onMouseLeave={() => setOpenMenu(null)}
             >
-              Case Studies
-            </Link>
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenMenu(openMenu === "results" ? null : "results")
+                }
+                aria-expanded={openMenu === "results"}
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-full hover:bg-[var(--bg-canvas)] transition-colors whitespace-nowrap"
+              >
+                <span>Case Studies</span>
+                <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </button>
+              {openMenu === "results" && (
+                <div className="absolute right-0 top-full pt-2 w-68 whitespace-normal">
+                  <div className="card-framed rounded-xl bg-[var(--bg-surface)] p-2 space-y-1">
+                    <Link
+                      href="/work"
+                      onClick={() => setOpenMenu(null)}
+                      className="block px-3 py-2 rounded-lg hover:bg-[var(--bg-canvas)]"
+                    >
+                      <div className="font-semibold">All Case Studies</div>
+                      <div className="text-xs text-[var(--text-muted)]">
+                        8 verified D2C &amp; brand builds
+                      </div>
+                    </Link>
+                    <Link
+                      href="/pages/fashion"
+                      onClick={() => setOpenMenu(null)}
+                      className="block px-3 py-2 rounded-lg hover:bg-[var(--bg-canvas)]"
+                    >
+                      <div className="font-semibold">Fashion CRO</div>
+                      <div className="text-xs text-[var(--text-muted)]">
+                        Ethnic Story — 5x ROAS in 3 months
+                      </div>
+                    </Link>
+                    <Link
+                      href="/pages/supplements"
+                      onClick={() => setOpenMenu(null)}
+                      className="block px-3 py-2 rounded-lg hover:bg-[var(--bg-canvas)]"
+                    >
+                      <div className="font-semibold">Supplements CRO</div>
+                      <div className="text-xs text-[var(--text-muted)]">
+                        Supreem &amp; Bitamin — +25% Revenue &amp; AOV
+                      </div>
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* Right Controls (whitespace-nowrap) */}
